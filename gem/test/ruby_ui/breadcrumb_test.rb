@@ -63,9 +63,9 @@ class RubyUI::BreadcrumbTest < ComponentTest
     separator = opening_tag(phlex { RubyUI.BreadcrumbSeparator() }, "breadcrumb-separator")
     ellipsis = opening_tag(phlex { RubyUI.BreadcrumbEllipsis() }, "breadcrumb-ellipsis")
 
-    assert_includes separator, "[&>svg]:size-3.5"
+    assert_includes separator, "[&&gt;svg]:size-3.5"
     assert_includes ellipsis, "size-5"
-    assert_includes ellipsis, "[&>svg]:size-4"
+    assert_includes ellipsis, "[&&gt;svg]:size-4"
     refute_match(/\bh-9\b|\bw-9\b/, ellipsis)
   end
 

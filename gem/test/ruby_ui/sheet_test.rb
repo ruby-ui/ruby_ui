@@ -61,7 +61,7 @@ class RubyUI::SheetTest < ComponentTest
     output = phlex { RubyUI.SheetTrigger { "Open" } }
 
     assert_includes output, %(data-ruby-ui--sheet-target="trigger")
-    assert_includes output, %(data-action="click->ruby-ui--sheet#open")
+    assert_includes output, %(data-action="click-&gt;ruby-ui--sheet#open")
   end
 
   def test_title_is_an_h2_target
@@ -114,7 +114,7 @@ class RubyUI::SheetTest < ComponentTest
     output = phlex { RubyUI.SheetContent { "body" } }
 
     assert_includes output, %(data-slot="sheet-close")
-    assert_includes output, "click->ruby-ui--sheet#dismiss"
+    assert_includes output, "click-&gt;ruby-ui--sheet#dismiss"
     assert_includes output, %(<span class="sr-only">Close</span>)
   end
 
@@ -137,7 +137,7 @@ class RubyUI::SheetTest < ComponentTest
       end
     end
 
-    assert_match(/<div[^>]*data-controller="ruby-ui--sheet"[^>]*>.*<dialog[^>]*data-controller="ruby-ui--sheet-content"[^>]*>.*data-action="click->ruby-ui--sheet-content#close"/m, output)
+    assert_match(/<div[^>]*data-controller="ruby-ui--sheet"[^>]*>.*<dialog[^>]*data-controller="ruby-ui--sheet-content"[^>]*>.*data-action="click-&gt;ruby-ui--sheet-content#close"/m, output)
   end
 
   # shadcn's Root renders no element; display: contents keeps the wrapper out of layout.

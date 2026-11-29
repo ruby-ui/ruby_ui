@@ -42,7 +42,7 @@ class RubyUI::AlertDialogTest < ComponentTest
     output = phlex { RubyUI.AlertDialogTrigger { "x" } }
 
     assert_match(/data-ruby-ui--alert-dialog-target="trigger"/, output)
-    assert_match(/data-action="click->ruby-ui--alert-dialog#open"/, output)
+    assert_match(/data-action="click-&gt;ruby-ui--alert-dialog#open"/, output)
   end
 
   def test_content_renders_native_dialog_with_alertdialog_role
@@ -203,7 +203,7 @@ class RubyUI::AlertDialogTest < ComponentTest
   def test_cancel_dismisses_without_margin_hack
     output = phlex { RubyUI.AlertDialogCancel { "Cancel" } }
 
-    assert_match(/data-action="click->ruby-ui--alert-dialog#dismiss"/, output)
+    assert_match(/data-action="click-&gt;ruby-ui--alert-dialog#dismiss"/, output)
     refute_includes classes_of(output, "button"), "mt-2"
   end
 

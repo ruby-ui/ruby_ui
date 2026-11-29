@@ -67,7 +67,7 @@ class RubyUI::DropdownMenuTest < ComponentTest
     output = phlex { RubyUI.DropdownMenuTrigger { RubyUI.Button { "Open" } } }
 
     assert_match(/\A<div[^<]*data-ruby-ui--dropdown-menu-target="trigger"[^<]*class="contents"/, output)
-    assert_match(/data-action="click->ruby-ui--dropdown-menu#toggle"/, output)
+    assert_match(/data-action="click-&gt;ruby-ui--dropdown-menu#toggle"/, output)
   end
 
   # A native popover (top layer) placed with Floating UI, closed until opened.

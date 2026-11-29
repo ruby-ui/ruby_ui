@@ -14,7 +14,7 @@ class RubyUI::AvatarTest < ComponentTest
     assert_match(/joeldrapper/, output)
     assert_match(/data-controller="ruby-ui--avatar"/, output)
     assert_match(/data-ruby-ui--avatar-target="image"/, output)
-    assert_match(/load->ruby-ui--avatar#showImage error->ruby-ui--avatar#showFallback/, output)
+    assert_match(/load-&gt;ruby-ui--avatar#showImage error-&gt;ruby-ui--avatar#showFallback/, output)
     assert_match(/data-ruby-ui--avatar-target="fallback"/, output)
     refute_match(/class="hidden\b|class="[^"]*\shidden\b/, output)
   end
@@ -134,9 +134,9 @@ class RubyUI::AvatarTest < ComponentTest
     # cropped photo.
     output = phlex { RubyUI.Avatar { |a| a.img(src: "/wide.png") } }
 
-    assert_includes output, "[&>img:not([data-slot])]:size-full"
-    assert_includes output, "[&>img:not([data-slot])]:rounded-full"
-    assert_includes output, "[&>img:not([data-slot])]:object-cover"
+    assert_includes output, "[&&gt;img:not([data-slot])]:size-full"
+    assert_includes output, "[&&gt;img:not([data-slot])]:rounded-full"
+    assert_includes output, "[&&gt;img:not([data-slot])]:object-cover"
   end
 
   def test_badge_keeps_both_ring_and_background

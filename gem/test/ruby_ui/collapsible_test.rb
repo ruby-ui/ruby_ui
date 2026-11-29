@@ -77,7 +77,7 @@ class RubyUI::CollapsibleTest < ComponentTest
     assert_match(/<button[^>]*data-slot="collapsible-trigger"/, output)
     refute_match(/data-slot="button/, output)
     assert_match(/h-8 w-8/, output)
-    assert_match(/data-action="click->ruby-ui--collapsible#toggle"/, output)
+    assert_match(/data-action="click-&gt;ruby-ui--collapsible#toggle"/, output)
     assert_match(/aria-expanded="false"/, output)
   end
 

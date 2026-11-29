@@ -74,7 +74,7 @@ class RubyUI::TableTest < ComponentTest
   def test_footer_classes_are_valid_tokens
     output = phlex { RubyUI.TableFooter { "" } }
 
-    assert_match(%r{class="border-t bg-muted/50 font-medium \[&>tr\]:last:border-b-0"}, output)
+    assert_match(%r{class="border-t bg-muted/50 font-medium \[&&gt;tr\]:last:border-b-0"}, output)
   end
 
   def test_head_and_cell_do_not_wrap

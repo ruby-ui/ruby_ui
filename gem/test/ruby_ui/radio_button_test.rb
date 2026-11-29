@@ -44,7 +44,7 @@ class RubyUI::RadioButtonTest < ComponentTest
     output = phlex { RubyUI.RadioButton(required: true) }
 
     assert_match(/data-ruby-ui--form-field-target="input"/, output)
-    assert_match(/invalid->ruby-ui--form-field#onInvalid/, output)
+    assert_match(/invalid-&gt;ruby-ui--form-field#onInvalid/, output)
     assert_match(/<input\b[^<]*\srequired[\s>]/, output)
   end
 

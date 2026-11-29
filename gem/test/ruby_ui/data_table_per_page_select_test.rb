@@ -26,7 +26,7 @@ class RubyUI::DataTablePerPageSelectTest < ComponentTest
     output = phlex { RubyUI.DataTablePerPageSelect(path: "/x") }
     input_tag = output[/<input#{ATTRS}\sname="per_page"#{ATTRS}>/o]
     assert_includes input_tag, 'data-controller="ruby-ui--data-table-per-page-select"'
-    assert_match(/data-action="[^"]*change->ruby-ui--data-table-per-page-select#submit"/, input_tag)
+    assert_match(/data-action="[^"]*change-&gt;ruby-ui--data-table-per-page-select#submit"/, input_tag)
     refute_match(/onchange/, output)
   end
 
@@ -35,10 +35,10 @@ class RubyUI::DataTablePerPageSelectTest < ComponentTest
     input_tag = output[/<input#{ATTRS}\sname="per_page"#{ATTRS}>/o]
     assert_includes input_tag, 'data-ruby-ui--select-target="input"'
     actions = input_tag[/data-action="([^"]*)"/, 1].split
-    assert_includes actions, "change->ruby-ui--form-field#onChange"
-    assert_includes actions, "invalid->ruby-ui--form-field#onInvalid"
-    assert_includes actions, "invalid->ruby-ui--select#focusTrigger"
-    assert_includes actions, "change->ruby-ui--data-table-per-page-select#submit"
+    assert_includes actions, "change-&gt;ruby-ui--form-field#onChange"
+    assert_includes actions, "invalid-&gt;ruby-ui--form-field#onInvalid"
+    assert_includes actions, "invalid-&gt;ruby-ui--select#focusTrigger"
+    assert_includes actions, "change-&gt;ruby-ui--data-table-per-page-select#submit"
   end
 
   def test_targets_turbo_frame_from_the_form

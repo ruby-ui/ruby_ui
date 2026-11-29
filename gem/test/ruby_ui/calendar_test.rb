@@ -25,7 +25,7 @@ class RubyUI::CalendarTest < ComponentTest
   def test_render_grid_semantics
     output = phlex { RubyUI.Calendar }
 
-    assert_match(/<table role="grid"[^>]*data-action="keydown->ruby-ui--calendar#navigate"/, output)
+    assert_match(/<table role="grid"[^>]*data-action="keydown-&gt;ruby-ui--calendar#navigate"/, output)
     assert_match(/<nav aria-label="Navigation bar"/, output)
     assert_match(/role="status" aria-live="polite"/, output)
     assert_match(/<thead aria-hidden="true">/, output)

@@ -66,6 +66,6 @@ class RubyUI::AlertTest < ComponentTest
   def test_icon_gets_its_own_grid_column
     output = phlex { RubyUI.Alert { |alert| alert.svg } }
 
-    assert_match(/<div data-slot="alert"[^>]*class="[^"]*has-\[>svg\]:grid-cols-\[auto_1fr\][^"]*"><svg/, output)
+    assert_match(/<div data-slot="alert"[^>]*class="[^"]*has-\[&gt;svg\]:grid-cols-\[auto_1fr\][^"]*"><svg/, output)
   end
 end

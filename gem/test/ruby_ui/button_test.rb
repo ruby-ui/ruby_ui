@@ -85,7 +85,7 @@ class RubyUI::ButtonTest < ComponentTest
     assert_includes output, 'data-controller="ruby-ui--button"'
     # The controller blocks clicks with a capture listener, so the caller's
     # action stays untouched.
-    assert_includes output, 'data-action="click->x#go"'
+    assert_includes output, 'data-action="click-&gt;x#go"'
   end
 
   def test_focusable_when_disabled_keeps_a_single_aria_disabled_value

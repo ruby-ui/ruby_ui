@@ -22,14 +22,14 @@ class RubyUI::FormTest < ComponentTest
     output = phlex { RubyUI.Form { "content" } }
 
     assert_match(/data-controller="ruby-ui--form"/, output)
-    assert_match(/data-action="invalid->ruby-ui--form#focusFirstInvalid:capture"/, output)
+    assert_match(/data-action="invalid-&gt;ruby-ui--form#focusFirstInvalid:capture"/, output)
   end
 
   def test_form_keeps_author_controller_and_action
     output = phlex { RubyUI.Form(data: {controller: "search", action: "submit->search#go"}) { "content" } }
 
     assert_match(/data-controller="ruby-ui--form search"/, output)
-    assert_match(/invalid->ruby-ui--form#focusFirstInvalid:capture submit->search#go/, output)
+    assert_match(/invalid-&gt;ruby-ui--form#focusFirstInvalid:capture submit-&gt;search#go/, output)
   end
 
   def test_form_field_is_a_group_with_vega_spacing
@@ -55,7 +55,7 @@ class RubyUI::FormTest < ComponentTest
     assert_match(/data-orientation="horizontal"/, output)
     assert_match(/flex-row items-center/, output)
     assert_match(/\*:data-\[slot=field-label\]:flex-auto/, output)
-    assert_match(/has-\[>\[data-slot=field-content\]\]:items-start/, output)
+    assert_match(/has-\[&gt;\[data-slot=field-content\]\]:items-start/, output)
     refute_match(/flex-col/, output)
     refute_match(/\*:w-full/, output)
   end
@@ -100,8 +100,8 @@ class RubyUI::FormTest < ComponentTest
 
     assert_match(/<fieldset data-slot="field-set"/, output)
     assert_match(/flex flex-col gap-6/, output)
-    assert_match(/has-\[>\[data-slot=checkbox-group\]\]:gap-3/, output)
-    assert_match(/has-\[>\[data-slot=radio-group\]\]:gap-3/, output)
+    assert_match(/has-\[&gt;\[data-slot=checkbox-group\]\]:gap-3/, output)
+    assert_match(/has-\[&gt;\[data-slot=radio-group\]\]:gap-3/, output)
   end
 
   def test_form_field_legend_variants
@@ -139,7 +139,7 @@ class RubyUI::FormTest < ComponentTest
   def test_form_field_label_becomes_a_card_around_a_field
     output = phlex { RubyUI.FormFieldLabel { "Label" } }
 
-    assert_match(/has-\[>\[data-slot=field\]\]:border/, output)
+    assert_match(/has-\[&gt;\[data-slot=field\]\]:border/, output)
     assert_match(/has-checked:bg-primary\/5/, output)
   end
 
