@@ -75,7 +75,7 @@ class RubyUI::DialogTest < ComponentTest
       end
     end
 
-    assert_match(/data-action="[^"]*click->ruby-ui--dialog#backdropClick/, output)
+    assert_match(/data-action="[^"]*click-&gt;ruby-ui--dialog#backdropClick/, output)
   end
 
   # Regression test for #570: the press must be tracked from pointerdown so clicks
@@ -87,7 +87,7 @@ class RubyUI::DialogTest < ComponentTest
       end
     end
 
-    assert_match(/data-action="[^"]*pointerdown->ruby-ui--dialog#backdropPointerdown/, output)
+    assert_match(/data-action="[^"]*pointerdown-&gt;ruby-ui--dialog#backdropPointerdown/, output)
   end
 
   # Regression test: a closed native <dialog> must stay hidden. The bare `flex`
@@ -245,7 +245,7 @@ class RubyUI::DialogTest < ComponentTest
       end
     end
 
-    assert_match(/data-action="click->ruby-ui--dialog#dismiss"/, output)
+    assert_match(/data-action="click-&gt;ruby-ui--dialog#dismiss"/, output)
   end
 
   def test_content_hides_close_button
@@ -327,7 +327,7 @@ class RubyUI::DialogTest < ComponentTest
       end
     end
 
-    assert_match(/data-action="click->ruby-ui--dialog#open"/, output)
+    assert_match(/data-action="click-&gt;ruby-ui--dialog#open"/, output)
   end
 
   def test_trigger_has_trigger_target

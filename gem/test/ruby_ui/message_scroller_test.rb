@@ -109,7 +109,7 @@ class RubyUI::MessageScrollerTest < ComponentTest
     output = phlex { RubyUI.MessageScrollerButton }
 
     assert_match(/message-scroller-target="button"/, output)
-    assert_match(/click->ruby-ui--message-scroller#jump/, output)
+    assert_match(/click-&gt;ruby-ui--message-scroller#jump/, output)
     assert_match(/data-direction="end"/, output)
     assert_match(/message-scroller-direction-param="end"/, output)
     assert_match(/message-scroller-behavior-param="smooth"/, output)

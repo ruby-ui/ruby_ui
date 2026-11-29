@@ -51,7 +51,7 @@ class RubyUI::CodeblockTest < ComponentTest
     output = phlex { RubyUI.Codeblock("a < b", syntax: :ruby, clipboard_success: "Nice one!") }
 
     assert_match(/aria-label="Copy"/, output)
-    assert_match(/data-value="a < b"/, output)
+    assert_match(/data-value="a &lt; b"/, output)
     assert_match(/data-copied-label="Nice one!"/, output)
     refute_match(/data-error-label/, output)
     assert_match(/data-action="ruby-ui--codeblock#copy"/, output)

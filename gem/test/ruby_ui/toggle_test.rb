@@ -59,7 +59,7 @@ class RubyUI::ToggleTest < ComponentTest
   def test_includes_stimulus_controller_and_action
     output = phlex { RubyUI.Toggle { "x" } }
     assert_match(/data-controller="[^"]*ruby-ui--toggle/, output)
-    assert_match(/data-action="[^"]*click->ruby-ui--toggle#toggle/, output)
+    assert_match(/data-action="[^"]*click-&gt;ruby-ui--toggle#toggle/, output)
   end
 
   def test_includes_stimulus_values

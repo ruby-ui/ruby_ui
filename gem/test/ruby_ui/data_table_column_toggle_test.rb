@@ -14,7 +14,7 @@ class RubyUI::DataTableColumnToggleTest < ComponentTest
     assert_match(/data-controller="[^"]*ruby-ui--data-table-column-visibility/, output)
     assert_match(/data-column-key="email"/, output)
     assert_match(/data-column-key="salary"/, output)
-    assert_match(/data-action="ruby-ui--dropdown-menu:change->ruby-ui--data-table-column-visibility#toggle"/, output)
+    assert_match(/data-action="ruby-ui--dropdown-menu:change-&gt;ruby-ui--data-table-column-visibility#toggle"/, output)
     assert_match(/Email/, output)
     assert_match(/Salary/, output)
   end

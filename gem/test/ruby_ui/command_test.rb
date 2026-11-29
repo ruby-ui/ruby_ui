@@ -78,9 +78,9 @@ class RubyUI::CommandTest < ComponentTest
     assert_match(/class="sr-only"/, output)
     assert_match(/Command Palette/, output)
     assert_match(/Search for a command to run\.\.\./, output)
-    assert_match(/click->ruby-ui--dialog#open/, output)
-    assert_match(/keydown\.ctrl\+k@window->ruby-ui--dialog#open/, output)
-    assert_match(/keydown\.meta\+k@window->ruby-ui--dialog#open/, output)
+    assert_match(/click-&gt;ruby-ui--dialog#open/, output)
+    assert_match(/keydown\.ctrl\+k@window-&gt;ruby-ui--dialog#open/, output)
+    assert_match(/keydown\.meta\+k@window-&gt;ruby-ui--dialog#open/, output)
     refute_match(/<span class="sr-only">Close<\/span>/, output)
   end
 
@@ -97,7 +97,7 @@ class RubyUI::CommandTest < ComponentTest
     assert_match(/Search docs/, output)
     assert_match(/Find a page/, output)
     assert_match(/<span class="sr-only">Close<\/span>/, output)
-    assert_match(/keydown\.meta\+j@window->ruby-ui--dialog#open/, output)
+    assert_match(/keydown\.meta\+j@window-&gt;ruby-ui--dialog#open/, output)
     refute_match(/keydown\.ctrl\+k/, output)
   end
 end

@@ -25,7 +25,7 @@ class RubyUI::CheckboxTest < ComponentTest
 
     refute_match(/data-controller/, output)
     refute_match(/aria-readonly/, output)
-    assert_match(/change->ruby-ui--form-field#onInput/, output)
+    assert_match(/change-&gt;ruby-ui--form-field#onInput/, output)
   end
 
   def test_indeterminate_wires_the_controller
@@ -33,7 +33,7 @@ class RubyUI::CheckboxTest < ComponentTest
 
     assert_match(/data-controller="ruby-ui--checkbox"/, output)
     assert_match(/data-ruby-ui--checkbox-indeterminate-value="true"/, output)
-    assert_match(/click->ruby-ui--checkbox#guard/, output)
+    assert_match(/click-&gt;ruby-ui--checkbox#guard/, output)
   end
 
   def test_readonly_sets_aria_readonly_and_the_controller

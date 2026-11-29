@@ -297,8 +297,8 @@ class RubyUI::SidebarTest < ComponentTest
   def test_wrapper_keyboard_shortcut
     output = phlex { RubyUI.SidebarWrapper { "content" } }
 
-    assert_match(/keydown\.ctrl\+b@window->ruby-ui--sidebar#toggle/, output)
-    assert_match(/keydown\.meta\+b@window->ruby-ui--sidebar#toggle/, output)
+    assert_match(/keydown\.ctrl\+b@window-&gt;ruby-ui--sidebar#toggle/, output)
+    assert_match(/keydown\.meta\+b@window-&gt;ruby-ui--sidebar#toggle/, output)
   end
 
   # On mobile the sidebar is a Sheet: a native <dialog> (role=dialog, focus moved
@@ -314,7 +314,7 @@ class RubyUI::SidebarTest < ComponentTest
     assert_includes output, "w-[var(--sidebar-width)]"
     refute_includes output, "w-3/4"
     refute_includes output, %(data-slot="sheet-close")
-    assert_includes output, "ruby--ui-sidebar:open->ruby-ui--sheet#open:self"
+    assert_includes output, "ruby--ui-sidebar:open-&gt;ruby-ui--sheet#open:self"
   end
 
   def test_separator_is_semantic_with_its_own_slot

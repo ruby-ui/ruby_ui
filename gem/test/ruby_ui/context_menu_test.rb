@@ -76,7 +76,7 @@ class RubyUI::ContextMenuTest < ComponentTest
     output = phlex { RubyUI.ContextMenuTrigger { "Right click here" } }
 
     assert_match(/class="select-none"/, output)
-    assert_match(/contextmenu->ruby-ui--context-menu#handleContextMenu/, output)
+    assert_match(/contextmenu-&gt;ruby-ui--context-menu#handleContextMenu/, output)
   end
 
   def test_item_is_a_div_without_href

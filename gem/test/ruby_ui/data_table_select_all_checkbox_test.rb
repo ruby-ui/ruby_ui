@@ -7,7 +7,7 @@ class RubyUI::DataTableSelectAllCheckboxTest < ComponentTest
     output = phlex { RubyUI.DataTableSelectAllCheckbox() }
     assert_match(/<input[^>]*type="checkbox"/, output)
     assert_match(/data-ruby-ui--data-table-target="selectAll"/, output)
-    assert_match(/data-action="[^"]*change->ruby-ui--data-table#toggleAll/, output)
+    assert_match(/data-action="[^"]*change-&gt;ruby-ui--data-table#toggleAll/, output)
     assert_match(/aria-label="Select all"/, output)
   end
 end

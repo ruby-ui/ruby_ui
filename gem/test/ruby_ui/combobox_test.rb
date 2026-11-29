@@ -91,7 +91,7 @@ class RubyUI::ComboboxTest < ComponentTest
   def test_input_without_trigger_keeps_an_empty_addon
     output = phlex { RubyUI.ComboboxInput(show_trigger: false) }
 
-    assert_match(/data-slot="input-group-addon" data-align="inline-end" data-action="click->ruby-ui--combobox#focusInput"><\/div>/, output)
+    assert_match(/data-slot="input-group-addon" data-align="inline-end" data-action="click-&gt;ruby-ui--combobox#focusInput"><\/div>/, output)
   end
 
   def test_disabled_root_disables_the_input

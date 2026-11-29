@@ -18,14 +18,14 @@ GEM
     parser (3.3.12.0)
       ast (~> 2.4.1)
       racc
-    phlex (2.4.1)
+    phlex (2.4.3)
       refract (~> 1.0)
       zeitwerk (~> 2.7)
     prism (1.9.0)
     racc (1.8.1)
     rainbow (3.1.1)
     rake (13.4.2)
-    refract (1.1.0)
+    refract (1.2.0)
       prism
       zeitwerk
     regexp_parser (2.13.1)
@@ -69,7 +69,7 @@ GEM
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
-    zeitwerk (2.7.5)
+    zeitwerk (2.8.3)
 
 PLATFORMS
   arm64-darwin-24
