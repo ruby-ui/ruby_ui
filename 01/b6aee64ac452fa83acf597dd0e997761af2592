@@ -1,0 +1,75 @@
+gem/test/ruby_ui/combobox_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 94
+gem/test/ruby_ui/sidebar_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 300-301,317
+gem/test/ruby_ui/breadcrumb_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 66,68
+gem/test/ruby_ui/context_menu_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 79
+gem/test/ruby_ui/tabs_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 74
+gem/test/ruby_ui/data_table_row_checkbox_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 21
+gem/test/ruby_ui/form_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 25,32,58,103-104,142
+gem/test/ruby_ui/alert_test.rb
+  s_30830d6179b6fc::t_574badd783a0b0 69
+gem/test/ruby_ui/message_scroller_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 112
+gem/test/ruby_ui/collapsible_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 80
+gem/test/ruby_ui/data_table_select_all_checkbox_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 10
+gem/test/ruby_ui/calendar_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 28
+gem/test/ruby_ui/dropdown_menu_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 70
+gem/test/ruby_ui/dialog_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 78,90,248,330
+gem/test/ruby_ui/data_table_per_page_select_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 29,38-41
+gem/test/ruby_ui/command_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 81-83,100
+gem/test/ruby_ui/data_table_column_toggle_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 17
+gem/test/ruby_ui/codeblock_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 54
+gem/test/ruby_ui/sheet_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 64,117,140
+gem/test/ruby_ui/toggle_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 62
+gem/test/ruby_ui/checkbox_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 28,36
+gem/test/ruby_ui/data_table_expand_toggle_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 12
+gem/test/ruby_ui/data_table_search_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 27
+gem/test/ruby_ui/alert_dialog_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 45,206
+gem/test/ruby_ui/radio_button_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 47
+gem/test/ruby_ui/table_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 77
+gem/test/ruby_ui/button_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 88
+gem/test/ruby_ui/theme_toggle_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 16
+gem/test/ruby_ui/avatar_test.rb
+  s_30830d6179b6fc::t_326c97408bbabc 17,137-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "01b6aee64ac452fa83acf597dd0e997761af2592",
+  "prompts": {},
+  "sessions": {
+    "s_30830d6179b6fc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a801934f-c33d-4370-921b-83390ddee123",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Cirdes <cirdes@linkana.com>"
+    }
+  }
+}
