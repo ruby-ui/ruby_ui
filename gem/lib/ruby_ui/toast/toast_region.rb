@@ -132,7 +132,7 @@ module RubyUI
     def region_classes
       <<~CLASSES.tr("\n", " ").squeeze(" ").strip
         pointer-events-none fixed z-50 m-0 h-auto w-auto max-w-sm overflow-visible
-        border-0 bg-transparent p-0 text-inherit outline-none
+        border-0 bg-transparent p-0 text-inherit text-start whitespace-normal outline-none
         inset-x-4 mx-auto sm:mx-0 sm:w-full
         data-[position^=bottom]:top-auto data-[position^=bottom]:bottom-4
         data-[position^=top]:top-4 data-[position^=top]:bottom-auto
