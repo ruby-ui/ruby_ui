@@ -1,0 +1,65 @@
+mcp/data/registry/components/sheet.json
+  s_405064e48ddcba::t_5944e818f64de4 11
+mcp/data/registry/components/tooltip.json
+  s_405064e48ddcba::t_5944e818f64de4 11
+mcp/data/registry/components/combobox.json
+  s_405064e48ddcba::t_5944e818f64de4 23
+gem/lib/ruby_ui/context_menu/context_menu_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 45
+gem/lib/ruby_ui/alert_dialog/alert_dialog_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 51
+gem/lib/ruby_ui/hover_card/hover_card_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 43
+gem/lib/ruby_ui/dropdown_menu/dropdown_menu_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 45
+mcp/data/registry/components/context_menu.json
+  s_405064e48ddcba::t_5944e818f64de4 15
+mcp/data/registry/components/dialog.json
+  s_405064e48ddcba::t_5944e818f64de4 11
+gem/lib/ruby_ui/sheet/sheet_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 49
+gem/lib/ruby_ui/toast/toast_region.rb
+  s_405064e48ddcba::t_5d3639263eb77e 135
+gem/lib/ruby_ui/select/select_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 47
+gem/lib/ruby_ui/tooltip/tooltip_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 73
+gem/lib/ruby_ui/dropdown_menu/dropdown_menu_sub_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 50
+mcp/data/registry/components/dropdown_menu.json
+  s_405064e48ddcba::t_5944e818f64de4 15,59
+mcp/data/registry/components/hover_card.json
+  s_405064e48ddcba::t_5944e818f64de4 11
+mcp/data/registry/components/select.json
+  s_405064e48ddcba::t_5944e818f64de4 11
+mcp/data/registry/components/toast.json
+  s_405064e48ddcba::t_5944e818f64de4 39
+gem/test/ruby_ui/top_layer_text_reset_test.rb
+  s_405064e48ddcba::t_e1388605b87102 1-41
+gem/lib/ruby_ui/combobox/combobox_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 41
+mcp/data/registry/components/alert_dialog.json
+  s_405064e48ddcba::t_5944e818f64de4 19
+mcp/data/registry/components/popover.json
+  s_405064e48ddcba::t_5944e818f64de4 11
+gem/lib/ruby_ui/popover/popover_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 48
+gem/lib/ruby_ui/dialog/dialog_content.rb
+  s_405064e48ddcba::t_5d3639263eb77e 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cd77d6ae836a9aa95bb9fedd02281eaade33b7b0",
+  "prompts": {},
+  "sessions": {
+    "s_405064e48ddcba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "426b3f3b-d7de-47d8-a0ed-414ad68a6020",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jackson Pires <jackson.pires@gmail.com>"
+    }
+  }
+}
