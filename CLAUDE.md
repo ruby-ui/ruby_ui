@@ -92,6 +92,8 @@ Decide the bump with SemVer against commits since the last `vX.Y.Z` tag: new bac
 - Bracketed prefixes (`[Feature]`, `[Bug Fix]`, `[Documentation]`) or scoped conventional (`feat(scope): ...`).
 - Imperative, focused commits. Reference issues/PRs as `(#123)`.
 - PRs: linked issue, concise description, before/after screenshots for UI changes, explicit test steps.
+- One component per PR. A fix that applies to several components goes in one PR per component, each with its own audit.
+- A PR that changes a component needs a shadcn audit: run `/shadcn-audit <branch>` before opening it, then `/shadcn-audit <PR number>` once it's open, so the checklist is posted on the PR. Without Claude Code, follow `.claude/skills/shadcn-audit/SKILL.md`.
 - PR images and videos: attach them with `gh pr create|edit|comment --attach <file>` (gh >= 2.101; PNG, MP4, MOV, WebM, up to 50 per command). gh uploads to `github.com/user-attachments` and renders them inline, video as a player. Leave no `![](...)` placeholder in the body: gh only swaps one whose path matches the `--attach` argument exactly, otherwise it appends at the end and the placeholder stays broken. Cubic rewrites the PR body right after creation, so re-read the body before a `gh pr edit --body`. Uploads are public once linked: nothing internal or private in them. Recipe for audit fixes in the shadcn-audit skill, "Before/after images and video for a fix PR".
 - Legacy `pr-assets` orphan branch: older PRs link their images there by commit SHA. Don't add to it, and never delete it: those PRs lose their images.
 

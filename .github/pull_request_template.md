@@ -12,9 +12,12 @@ Related to #[issue number]
 <!-- Concisely describe what the pull request does, explaining the decision(s) you made if necessary. -->
 
 
-Before                     |  After
-:-------------------------:|:-------------------------:
-replace me with screenshot of `main` or prod (if applicable)   |  replace me with screenshot of this branch's changes
+## Component checklist
+<!-- Delete this section if the PR doesn't change a component under gem/lib/ruby_ui/. -->
+- [ ] This PR changes a single component. A fix for several components goes in one PR per component.
+- [ ] I ran `/shadcn-audit <PR number>` (or followed `.claude/skills/shadcn-audit/SKILL.md`) and its checklist is posted on this PR.
+- [ ] Images follow the skill's "Before/after images and video for a fix PR" format: RubyUI on `main`, RubyUI on this PR, and shadcn (Base UI + vega), side by side. A new component has no `main` column.
+- [ ] If the change affects how the component is used, `docs/app/views/docs/<component>.rb` is updated.
 
 
 ## Testing instructions
