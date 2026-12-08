@@ -34,10 +34,12 @@ bin/dev
    - Component or generator changes → `gem/lib/...`, with tests in `gem/test/...`.
    - Documentation page changes → `docs/app/views/docs/...` or `docs/app/components/...`.
    - If a component change affects how it's documented, update **both** in the same PR.
+   - Change one component per PR. If the same fix applies to several components, open one PR for each, so every PR gets its own audit and review.
 3. Run the relevant test suites:
    - `cd gem && bundle exec rake` (tests + standardrb).
    - `cd docs && bin/rails test` and `bundle exec standardrb`.
-4. Open a Pull Request against `main`. Use the PR template and prefix the title with a category in brackets, e.g. `[Feature] Add new variant to Button`.
+4. If you changed a component, audit it against shadcn. In Claude Code, run `/shadcn-audit <branch>` while you work. With any other agent, follow [`.claude/skills/shadcn-audit/SKILL.md`](.claude/skills/shadcn-audit/SKILL.md) using the CLI in [`audit/`](audit/README.md). Make the before/after images in the format the skill describes under "Before/after images and video for a fix PR".
+5. Open a Pull Request against `main`. Use the PR template and prefix the title with a category in brackets, e.g. `[Feature] Add new variant to Button`. If it changes a component, run `/shadcn-audit <PR number>` once it's open: the skill posts the audit checklist on the PR.
 
 ## Focus areas
 
