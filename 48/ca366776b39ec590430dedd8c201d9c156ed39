@@ -1,0 +1,23 @@
+gem/lib/ruby_ui/combobox/combobox_content.rb
+  s_405064e48ddcba::t_21b7966b74aaeb 41
+gem/test/ruby_ui/combobox_test.rb
+  s_405064e48ddcba::t_b425c1fe1ed278 281-302
+mcp/data/registry/components/combobox.json
+  s_405064e48ddcba::t_35de892130cce0 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "48ca366776b39ec590430dedd8c201d9c156ed39",
+  "prompts": {},
+  "sessions": {
+    "s_405064e48ddcba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "426b3f3b-d7de-47d8-a0ed-414ad68a6020",
+        "model": "unknown"
+      },
+      "human_author": "Jackson Pires <jackson.pires@gmail.com>"
+    }
+  }
+}
