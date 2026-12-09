@@ -1,0 +1,23 @@
+gem/lib/ruby_ui/popover/popover_content.rb
+  s_405064e48ddcba::t_1c4b10b98ac6ee 48
+gem/test/ruby_ui/popover_test.rb
+  s_405064e48ddcba::t_4bf75d9faf639f 144-158,167-171
+mcp/data/registry/components/popover.json
+  s_405064e48ddcba::t_67b2675ac2247b 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a3482cfd5ad28646d6655c2f35f8d6a721a8ff7d",
+  "prompts": {},
+  "sessions": {
+    "s_405064e48ddcba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "426b3f3b-d7de-47d8-a0ed-414ad68a6020",
+        "model": "unknown"
+      },
+      "human_author": "Jackson Pires <jackson.pires@gmail.com>"
+    }
+  }
+}
