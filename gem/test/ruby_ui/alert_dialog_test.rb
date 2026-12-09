@@ -216,6 +216,21 @@ class RubyUI::AlertDialogTest < ComponentTest
     end
   end
 
+  # Top-layer content still inherits CSS from its DOM parent, e.g. a TableCell (#687).
+  def test_alert_dialog_content_resets_inherited_text_align_and_white_space
+    classes = root_class_list(phlex { RubyUI.AlertDialogContent { "Body" } })
+
+    assert_includes classes, "text-start"
+    assert_includes classes, "whitespace-normal"
+  end
+
+  def test_alert_dialog_content_lets_the_caller_override_text_align
+    classes = root_class_list(phlex { RubyUI.AlertDialogContent(class: "text-right") { "Body" } })
+
+    assert_includes classes, "text-right"
+    refute_includes classes, "text-start"
+  end
+
   private
 
   def content_output
@@ -224,5 +239,10 @@ class RubyUI::AlertDialogTest < ComponentTest
 
   def classes_of(output, tag)
     output[/<#{tag}\b[^>]*\sclass="([^"]*)"/m, 1].to_s.split
+  end
+
+  # Classes of the first rendered element, skipping a wrapping <template>.
+  def root_class_list(html)
+    html.scan(/<(\w+)[^>]*\sclass="([^"]*)"/).find { |tag, _| tag != "template" }[1].split
   end
 end
