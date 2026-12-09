@@ -38,7 +38,7 @@ module RubyUI
           align_offset: @align_offset
         },
         class: [
-          "group/combobox-content fixed inset-auto m-0 border-0 p-0",
+          "group/combobox-content fixed inset-auto m-0 border-0 p-0 text-start whitespace-normal",
           "bg-popover text-popover-foreground ring-1 ring-foreground/10 rounded-md shadow-md overflow-hidden",
           "max-h-[min(--spacing(72),var(--available-height,100vh))] min-w-36",
           "w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))]",
