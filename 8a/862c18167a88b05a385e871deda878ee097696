@@ -1,0 +1,23 @@
+gem/lib/ruby_ui/sheet/sheet_content.rb
+  s_405064e48ddcba::t_62ae8f1cd5ef11 49
+gem/test/ruby_ui/sheet_test.rb
+  s_405064e48ddcba::t_3c1c0e1edca834 157-178
+mcp/data/registry/components/sheet.json
+  s_405064e48ddcba::t_27d4049ec35f0d 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8a862c18167a88b05a385e871deda878ee097696",
+  "prompts": {},
+  "sessions": {
+    "s_405064e48ddcba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "426b3f3b-d7de-47d8-a0ed-414ad68a6020",
+        "model": "unknown"
+      },
+      "human_author": "Jackson Pires <jackson.pires@gmail.com>"
+    }
+  }
+}
