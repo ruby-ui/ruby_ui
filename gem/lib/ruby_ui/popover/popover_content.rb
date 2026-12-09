@@ -45,7 +45,7 @@ module RubyUI
           # Resets the UA popover box; display:flex must not beat the UA's hidden closed popover.
           "fixed inset-auto m-0 border-0 [&:not(:popover-open)]:hidden",
           "z-50 w-72 origin-(--transform-origin) outline-hidden",
-          "bg-popover text-popover-foreground ring-1 ring-foreground/10 flex flex-col gap-4 rounded-md p-4 text-sm shadow-md duration-100",
+          "bg-popover text-popover-foreground ring-1 ring-foreground/10 flex flex-col gap-4 rounded-md p-4 text-start text-sm whitespace-normal shadow-md duration-100",
           "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95",
           "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:fill-mode-forwards",
           "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2",
