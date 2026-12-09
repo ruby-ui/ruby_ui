@@ -1,0 +1,23 @@
+gem/lib/ruby_ui/alert_dialog/alert_dialog_content.rb
+  s_405064e48ddcba::t_45b6a1846a8e22 51
+gem/test/ruby_ui/alert_dialog_test.rb
+  s_405064e48ddcba::t_c7681fbd317aae 219-233,243-247
+mcp/data/registry/components/alert_dialog.json
+  s_405064e48ddcba::t_6b1daa3c7ec4f2 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c01c1d2dc26f9cf5e09b2935db5a739197d8beca",
+  "prompts": {},
+  "sessions": {
+    "s_405064e48ddcba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "426b3f3b-d7de-47d8-a0ed-414ad68a6020",
+        "model": "unknown"
+      },
+      "human_author": "Jackson Pires <jackson.pires@gmail.com>"
+    }
+  }
+}
