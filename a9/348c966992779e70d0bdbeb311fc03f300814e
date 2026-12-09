@@ -1,0 +1,23 @@
+gem/lib/ruby_ui/hover_card/hover_card_content.rb
+  s_405064e48ddcba::t_0d8217ffbd26b4 43
+gem/test/ruby_ui/hover_card_test.rb
+  s_405064e48ddcba::t_37e20896d31d5b 127-148
+mcp/data/registry/components/hover_card.json
+  s_405064e48ddcba::t_009818dfd656c9 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a9348c966992779e70d0bdbeb311fc03f300814e",
+  "prompts": {},
+  "sessions": {
+    "s_405064e48ddcba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "426b3f3b-d7de-47d8-a0ed-414ad68a6020",
+        "model": "unknown"
+      },
+      "human_author": "Jackson Pires <jackson.pires@gmail.com>"
+    }
+  }
+}
