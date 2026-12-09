@@ -1,0 +1,23 @@
+gem/lib/ruby_ui/select/select_content.rb
+  s_405064e48ddcba::t_b767ba1e96fb80 47
+gem/test/ruby_ui/select_test.rb
+  s_405064e48ddcba::t_139babfe62183d 160-181
+mcp/data/registry/components/select.json
+  s_405064e48ddcba::t_5ffa77950cd5ed 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b7a10ca93a2a3b9565cc995f60dc648210bc2c72",
+  "prompts": {},
+  "sessions": {
+    "s_405064e48ddcba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "426b3f3b-d7de-47d8-a0ed-414ad68a6020",
+        "model": "unknown"
+      },
+      "human_author": "Jackson Pires <jackson.pires@gmail.com>"
+    }
+  }
+}
