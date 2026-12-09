@@ -1,0 +1,23 @@
+gem/lib/ruby_ui/tooltip/tooltip_content.rb
+  s_405064e48ddcba::t_1fe22171889923 73
+gem/test/ruby_ui/tooltip_test.rb
+  s_405064e48ddcba::t_86d9641568b6ca 138-159
+mcp/data/registry/components/tooltip.json
+  s_405064e48ddcba::t_8e13743d6197ad 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6f09494027f7723129709d7fc62e54c1a2e4a076",
+  "prompts": {},
+  "sessions": {
+    "s_405064e48ddcba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "426b3f3b-d7de-47d8-a0ed-414ad68a6020",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jackson Pires <jackson.pires@gmail.com>"
+    }
+  }
+}
