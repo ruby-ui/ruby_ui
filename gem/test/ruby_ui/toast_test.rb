@@ -90,4 +90,26 @@ class RubyUI::ToastTest < ComponentTest
     assert_match(/<h2 data-slot="toast-title" class="text-sm font-medium">Saved<\/h2>/, title_out)
     assert_match(/<p data-slot="toast-description" class="text-sm text-muted-foreground">details<\/p>/, desc_out)
   end
+
+  # Top-layer content still inherits CSS from its DOM parent, e.g. a TableCell (#687).
+  def test_toast_region_resets_inherited_text_align_and_white_space
+    classes = root_class_list(phlex { RubyUI.ToastRegion { "Body" } })
+
+    assert_includes classes, "text-start"
+    assert_includes classes, "whitespace-normal"
+  end
+
+  def test_toast_region_lets_the_caller_override_text_align
+    classes = root_class_list(phlex { RubyUI.ToastRegion(class: "text-right") { "Body" } })
+
+    assert_includes classes, "text-right"
+    refute_includes classes, "text-start"
+  end
+
+  private
+
+  # Classes of the first rendered element, skipping a wrapping <template>.
+  def root_class_list(html)
+    html.scan(/<(\w+)[^>]*\sclass="([^"]*)"/).find { |tag, _| tag != "template" }[1].split
+  end
 end
