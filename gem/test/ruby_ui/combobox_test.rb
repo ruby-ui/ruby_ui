@@ -278,4 +278,26 @@ class RubyUI::ComboboxTest < ComponentTest
     assert_match(/role="option" aria-selected="false"/, output)
     assert_match(/ruby-ui--combobox-target="toggleAll"/, output)
   end
+
+  # Top-layer content still inherits CSS from its DOM parent, e.g. a TableCell (#687).
+  def test_combobox_content_resets_inherited_text_align_and_white_space
+    classes = root_class_list(phlex { RubyUI.ComboboxContent { "Body" } })
+
+    assert_includes classes, "text-start"
+    assert_includes classes, "whitespace-normal"
+  end
+
+  def test_combobox_content_lets_the_caller_override_text_align
+    classes = root_class_list(phlex { RubyUI.ComboboxContent(class: "text-right") { "Body" } })
+
+    assert_includes classes, "text-right"
+    refute_includes classes, "text-start"
+  end
+
+  private
+
+  # Classes of the first rendered element, skipping a wrapping <template>.
+  def root_class_list(html)
+    html.scan(/<(\w+)[^>]*\sclass="([^"]*)"/).find { |tag, _| tag != "template" }[1].split
+  end
 end
