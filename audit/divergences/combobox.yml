@@ -10,6 +10,7 @@
   shadcn: "showRemove on each ComboboxChip; anchor on ComboboxContent (from useComboboxAnchor)"
   reason: "The controller builds the chips from the checked items with a template, so the option lives on the container. With ComboboxChips present the popup anchors to it automatically, which is what useComboboxAnchor is used for."
   since: "2026-11-02"
+  match: {props: [ComboboxContent.anchor, ComboboxChip.showRemove]}
 - component: combobox
   dimension: Props
   rubyui: "ComboboxToggleAll and Combobox(term:)"

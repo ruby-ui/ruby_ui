@@ -10,6 +10,7 @@
   shadcn: "open (controlled), defaultOpen, onOpenChange and modal"
   reason: "Server-rendered component: there is no parent re-render to control it, so open: covers defaultOpen, as in HoverCard and Dialog. Change state from outside through the Stimulus open value and listen to the ruby-ui--popover:show / :hide events. Modal popovers (focus trap, inert page) are out of scope; use Dialog."
   since: "2026-11-04"
+  match: {props: [Popover.open, Popover.onOpenChange, Popover.modal]}
 - component: popover
   dimension: Native
   rubyui: "popover=\"manual\" with Escape and outside click handled in JS"
