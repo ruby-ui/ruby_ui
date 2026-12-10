@@ -32,10 +32,10 @@ class CliMapTest < Minitest::Test
     assert_equal ["ComboboxContent.anchor", "ComboboxChip.showRemove"], result["intentional_props"]
   end
 
-  # Tooltip has no Props divergence, so its null props stay missing.
+  # No DropdownMenu Props divergence registers onOpenChange, so its null prop stays missing.
   def test_map_lists_unregistered_null_props_as_missing
-    result = run_cli("map", "tooltip")
-    assert_equal ["Tooltip.open", "Tooltip.onOpenChange"], result["missing_props"]
+    result = run_cli("map", "dropdown_menu")
+    assert_equal ["DropdownMenu.onOpenChange"], result["missing_props"]
     assert_empty result["intentional_props"]
   end
 end

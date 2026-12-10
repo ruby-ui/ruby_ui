@@ -70,7 +70,7 @@ module RubyUI
           # inline-flex must not beat the UA's hidden closed popover.
           "fixed inset-auto m-0 border-0 overflow-visible [&:not(:popover-open)]:hidden",
           "z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
-          "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs",
+          "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-start text-xs whitespace-normal",
           "has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",
           "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95",
           "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:fill-mode-forwards",
