@@ -46,7 +46,7 @@ module RubyUI
         },
         class: [
           # <dialog> UA styles: fixed inset 0, max width/height and fit-content size.
-          "fixed z-50 m-0 max-h-none max-w-none flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg outline-none open:flex not-open:hidden",
+          "fixed z-50 m-0 max-h-none max-w-none flex-col gap-4 bg-popover bg-clip-padding text-start text-sm whitespace-normal text-popover-foreground shadow-lg outline-none open:flex not-open:hidden",
           "backdrop:bg-black/10 supports-backdrop-filter:backdrop:backdrop-blur-xs",
           "duration-200 ease-in-out data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:fill-mode-forwards motion-reduce:animate-none!",
           "backdrop:duration-150 data-[state=open]:backdrop:animate-in data-[state=open]:backdrop:fade-in-0 data-[state=closed]:backdrop:animate-out data-[state=closed]:backdrop:fade-out-0 data-[state=closed]:backdrop:fill-mode-forwards motion-reduce:backdrop:animate-none!",
