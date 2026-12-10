@@ -20,5 +20,5 @@
   dimension: Behavior
   rubyui: "With nothing selected, opening focuses SelectContent, the role=listbox element"
   shadcn: "With nothing selected, opening focuses Popup (role=presentation), the wrapper around the List (role=listbox)"
-  reason: "Follows from the HTML entry: SelectContent is the popup and the listbox in one element, so it is the element Base UI focuses. Both sides focus the popup container and highlight no option until a key or hover. A wrapper only to take focus would undo the HTML entry, and ARIA has browsers ignore role=presentation on a focusable element anyway."
+  reason: "Follows from the HTML entry: SelectContent is the popup and the listbox in one element, so focusing the popup lands on the listbox; Base UI focuses its separate Popup wrapper. Both sides focus the popup container and highlight no option until a key or hover. A wrapper only to take focus would undo the HTML entry, and ARIA has browsers ignore role=presentation on a focusable element anyway."
   since: "2026-12-10"
