@@ -44,7 +44,7 @@ module RubyUI
           align_offset: @align_offset
         },
         class: [
-          "fixed inset-auto m-0 border-0 p-0 outline-none",
+          "fixed inset-auto m-0 border-0 p-0 outline-none text-start whitespace-normal",
           "isolate z-50 min-w-36 w-(--anchor-width) max-h-(--available-height) origin-(--transform-origin)",
           "overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10"
         ]

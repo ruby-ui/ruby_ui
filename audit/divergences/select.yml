@@ -17,3 +17,9 @@
   shadcn: "Portal > Positioner > Popup (role=presentation) > List (role=listbox)"
   reason: "The popover attribute puts the list in the top layer, which is what the portal and positioner are for, so one element carries the listbox role and the vega classes."
   since: "2026-11-04"
+- component: select
+  dimension: Behavior
+  rubyui: "With nothing selected, opening focuses SelectContent, the role=listbox element"
+  shadcn: "With nothing selected, opening focuses Popup (role=presentation), the wrapper around the List (role=listbox)"
+  reason: "Follows from the HTML entry: SelectContent is the popup and the listbox in one element, so focusing the popup lands on the listbox; Base UI focuses its separate Popup wrapper. Both sides focus the popup container and highlight no option until a key or hover. A wrapper only to take focus would undo the HTML entry, and ARIA has browsers ignore role=presentation on a focusable element anyway."
+  since: "2026-12-10"
