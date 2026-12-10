@@ -10,6 +10,7 @@
   shadcn: "alignItemWithTrigger (default true) lays the selected item over the trigger when there is room"
   reason: "Overlaying the selected item needs custom positioning beyond Floating UI offset/flip/shift; the beside-the-trigger placement is what shadcn falls back to when there is no room."
   since: "2026-11-04"
+  match: {props: [SelectContent.alignItemWithTrigger]}
 - component: select
   dimension: HTML
   rubyui: "SelectContent is the role=listbox element itself, a native popover in the top layer, rendered inside Select"

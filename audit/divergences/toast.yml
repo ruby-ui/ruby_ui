@@ -37,6 +37,7 @@
   shadcn: "toastManager (createToastManager) and actionProps on toast.add"
   reason: "Multiple managers are a React context pattern; Stimulus toasts go through the single region on the page. action: { label, onClick } and ToastAction cover actionProps."
   since: "2026-11-04"
+  match: {props: [ToastRegion.toastManager, ToastItem.actionProps]}
 - component: toast
   dimension: Props
   rubyui: "position: (six corners/edges), expand:, gap:, hotkey:, close_button:, swipe_directions:, flash:"

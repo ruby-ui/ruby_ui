@@ -10,3 +10,4 @@
   shadcn: "open (controlled), defaultOpen and onOpenChange"
   reason: "Server-rendered component: there is no parent re-render to control it, so open: covers defaultOpen, as in Collapsible and Dialog. Change state from outside through the Stimulus open value."
   since: "2026-11-03"
+  match: {props: [HoverCard.open]}

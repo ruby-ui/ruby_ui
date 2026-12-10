@@ -45,8 +45,12 @@ module ShadcnAudit
 
     def self.map(args, out:)
       folder = args.first or raise ArgumentError, "usage: map <folder>"
-      component_map = ComponentMap.for_audit(ShadcnAudit.root.join("audit"))
-      component_map.entry(folder) || {"missing" => true, "path" => ComponentMap.path_for(folder), "suggestion" => component_map.suggest_entry(folder)}
+      audit_dir = ShadcnAudit.root.join("audit")
+      component_map = ComponentMap.for_audit(audit_dir)
+      entry = component_map.entry(folder)
+      return {"missing" => true, "path" => ComponentMap.path_for(folder), "suggestion" => component_map.suggest_entry(folder)} unless entry
+
+      entry.merge(Divergences.for_audit(audit_dir).props_status(folder, entry["props"]))
     end
 
     def self.divergences(args, out:)

@@ -15,3 +15,7 @@ finding a `pass` with basis `intentional`.
 - `since`: the date it was registered.
 - `match` (optional): `{part, property (Look) | attribute (ARIA, or snapshot), rubyui, shadcn}`
   lets `collect` apply the entry on its own; entries without it are applied by the agent.
+  On a Props entry, `match: {props: [Part.prop, ...]}` names the shadcn props it covers
+  that the component map leaves `null`; `map <folder>` then lists them under
+  `intentional_props` instead of `missing_props`. Naming a prop the map does give a
+  kwarg is an error, so the entry can't go stale.

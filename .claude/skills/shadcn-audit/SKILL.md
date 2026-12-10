@@ -162,7 +162,13 @@ For each folder in `components`:
     to render. Native still applies (step 6).
   - Otherwise: `shadcn` (name), `kind`, `parts` (RubyUI class → shadcn
     `data-slot`; `null` = no shadcn part), `props` (shadcn prop → RubyUI kwarg;
-    `null` = missing → Props ❌), `rubyui_only` (RubyUI extras → note only).
+    `null` = no kwarg), `rubyui_only` (RubyUI extras → note only).
+  - `missing_props` and `intentional_props` split the `null` props as
+    `Part.prop`. `intentional_props` are covered by a Props divergence's
+    `match: {props: [...]}`: that divergence's ✅ intentional line is their
+    only line. `missing_props` → Props ❌, except a prop a prose-only Props
+    divergence clearly covers: ✅ intentional, and suggest adding it to that
+    entry's `match`. Never grade the same prop ✅ and ❌.
   - `shadcn: null` → no shadcn equivalent: ⏸ lines with that note, and still
     run Native.
 - `reference <shadcn>` → `file`, `style_file`, `parts.<slot>` (`inline`, `cn`,
