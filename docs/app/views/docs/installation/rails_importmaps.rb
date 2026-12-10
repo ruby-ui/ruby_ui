@@ -338,6 +338,9 @@ class Views::Docs::Installation::RailsImportmaps < Views::Base
                 --radius-md: calc(var(--radius) - 2px);
                 --radius-lg: var(--radius);
                 --radius-xl: calc(var(--radius) + 4px);
+                --radius-2xl: calc(var(--radius) * 1.8);
+                --radius-3xl: calc(var(--radius) * 2.2);
+                --radius-4xl: calc(var(--radius) * 2.6);
                 --color-sidebar: var(--sidebar);
                 --color-sidebar-foreground: var(--sidebar-foreground);
                 --color-sidebar-primary: var(--sidebar-primary);
