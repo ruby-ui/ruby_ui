@@ -1,0 +1,41 @@
+- component: tooltip
+  dimension: Look
+  match: {part: TooltipTrigger, property: display, rubyui: "flex", shadcn: "inline-flex"}
+  rubyui: "the Button inside TooltipTrigger computes display: flex"
+  shadcn: "the Button is the trigger itself (render prop) and computes display: inline-flex"
+  reason: "Both sides render the Button with its inline-flex class. In RubyUI it is a flex item of TooltipTrigger's inline-flex wrapper, and CSS blockifies flex items, so inline-flex computes as flex. The box is the same (108.672px wide on both sides in the audit), and the wrapper shrinks to the button (inline-flex w-fit), so it never takes the full width."
+  since: "2026-12-10"
+- component: tooltip
+  dimension: Look
+  match: {part: TooltipContent, property: display, rubyui: "flex", shadcn: "inline-flex"}
+  rubyui: "TooltipContent computes display: flex"
+  shadcn: "Popup computes display: inline-flex"
+  reason: "Both use vega's inline-flex class. TooltipContent is the native popover itself, with position: fixed, and CSS blockifies positioned boxes, so inline-flex computes as flex. Base UI's Popup sits inside the positioned Positioner and keeps inline-flex. A fixed box sizes to its content either way: 100.594px wide on both sides in the audit."
+  since: "2026-12-10"
+- component: tooltip
+  dimension: ARIA
+  match: {part: TooltipTrigger, attribute: aria-describedby, rubyui: "Add to library", shadcn: ""}
+  rubyui: "the trigger's focusable element has aria-describedby pointing at the content"
+  shadcn: "no aria-describedby on the trigger"
+  reason: "WAI-ARIA APG tooltip pattern: the element that triggers the tooltip references it with aria-describedby (https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/), so a screen reader announces the tooltip text with the button. Base UI leaves that to the app."
+  since: "2026-12-10"
+- component: tooltip
+  dimension: ARIA
+  match: {part: TooltipContent, attribute: snapshot, rubyui: "- tooltip \"Add to library\":\n  - paragraph: Add to library", shadcn: "- paragraph: Add to library"}
+  rubyui: "TooltipContent has role=tooltip"
+  shadcn: "Popup has no role"
+  reason: "WAI-ARIA APG tooltip pattern: the popup has role=tooltip (https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/). Goes with the aria-describedby entry above."
+  since: "2026-12-10"
+- component: tooltip
+  dimension: Behavior
+  rubyui: "popup role: tooltip"
+  shadcn: "popup role: none"
+  reason: "Follows from the ARIA role=tooltip entry above."
+  since: "2026-12-10"
+- component: tooltip
+  dimension: Props
+  match: {props: [Tooltip.open, Tooltip.onOpenChange]}
+  rubyui: "open: sets the initial state; changing the data-ruby-ui--tooltip-open-value attribute later opens or closes it, and the ruby-ui--tooltip:change event (detail {open:}) reports each change"
+  shadcn: "open (controlled) and onOpenChange"
+  reason: "Server-rendered component: there is no parent re-render to control it, so open: covers defaultOpen, as in HoverCard and Popover. The Stimulus open value and the change event cover the controlled use; onOpenChange is a React callback."
+  since: "2026-12-10"
