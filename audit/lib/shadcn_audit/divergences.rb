@@ -88,6 +88,25 @@ module ShadcnAudit
       @entries.select { |e| e["component"] == component.to_s }
     end
 
+    # Splits the shadcn props a component map leaves without a RubyUI kwarg
+    # (`null`) into the ones a Props entry registers through
+    # `match: {props: [Part.prop]}` and the ones still missing. A registered
+    # prop the map does give a kwarg is a stale entry, so it raises.
+    def props_status(component, map_props)
+      nulls = (map_props || {}).flat_map do |part, props|
+        (props || {}).select { |_, kwarg| kwarg.nil? }.keys.map { |prop| "#{part}.#{prop}" }
+      end
+      registered = for_component(component)
+        .select { |e| e["dimension"] == "Props" && e["match"] }
+        .flat_map { |e| e["match"]["props"] }
+      stale = registered - nulls
+      unless stale.empty?
+        raise ConfigError, "#{source(component)}: match props #{stale.join(", ")} are not null in #{ComponentMap.path_for(component)}"
+      end
+
+      {"missing_props" => nulls - registered, "intentional_props" => nulls & registered}
+    end
+
     def suggest(component:, dimension:, rubyui:, shadcn:)
       entry = {
         "component" => component,
@@ -103,6 +122,7 @@ module ShadcnAudit
     private
 
     MATCH_KEYS = {"Look" => "property", "ARIA" => "attribute"}.freeze
+    PROP_REF = /\A[A-Z]\w*\.[a-z]\w*\z/
 
     # Look values are normalized CSS; ARIA values (snapshots, attributes) are exact.
     def same?(dimension, expected, actual)
@@ -114,7 +134,8 @@ module ShadcnAudit
     def validate_match!(label, entry)
       m = entry["match"]
       return if m.nil?
-      raise ConfigError, "#{label}: match is only for Look or ARIA" unless MATCH_KEYS.key?(entry["dimension"])
+      return validate_props_match!(label, m) if entry["dimension"] == "Props"
+      raise ConfigError, "#{label}: match is only for Look, ARIA or Props" unless MATCH_KEYS.key?(entry["dimension"])
 
       key = MATCH_KEYS[entry["dimension"]]
       other = (MATCH_KEYS.values - [key]).first
@@ -122,6 +143,13 @@ module ShadcnAudit
       raise ConfigError, "#{label}: #{entry["dimension"]} match must use #{key} only" if m.is_a?(Hash) && m.key?(other)
       complete = m.is_a?(Hash) && %w[part rubyui shadcn].all? { |k| m.key?(k) && !m[k].nil? } && !m[key].to_s.strip.empty?
       raise ConfigError, "#{label}: match needs part, property|attribute, rubyui and shadcn" unless complete
+    end
+
+    # Props: {props: [Part.prop, ...]}, the shadcn props this entry covers.
+    def validate_props_match!(label, m)
+      refs = m["props"] if m.is_a?(Hash) && m.keys == ["props"]
+      valid = refs.is_a?(Array) && !refs.empty? && refs.all? { |ref| ref.is_a?(String) && ref.match?(PROP_REF) }
+      raise ConfigError, "#{label}: Props match needs props: [Part.prop, ...]" unless valid
     end
 
     def validate!

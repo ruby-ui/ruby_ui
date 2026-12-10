@@ -141,6 +141,21 @@ class RubyUI::PopoverTest < ComponentTest
     assert_equal "dims", title["id"]
   end
 
+  # Top-layer content still inherits CSS from its DOM parent, e.g. a TableCell (#687).
+  def test_popover_content_resets_inherited_text_align_and_white_space
+    classes = root_class_list(phlex { RubyUI.PopoverContent { "Body" } })
+
+    assert_includes classes, "text-start"
+    assert_includes classes, "whitespace-normal"
+  end
+
+  def test_popover_content_lets_the_caller_override_text_align
+    classes = root_class_list(phlex { RubyUI.PopoverContent(class: "text-right") { "Body" } })
+
+    assert_includes classes, "text-right"
+    refute_includes classes, "text-start"
+  end
+
   private
 
   # The attributes of the first tag containing needle (optionally of a given element).
@@ -148,5 +163,10 @@ class RubyUI::PopoverTest < ComponentTest
     source = output.scan(/<[a-z0-9]+(?:[^>"]|"[^"]*")*>/).find { |t| t.include?(needle) && (name.nil? || t.start_with?("<#{name}")) }
     flunk "no tag with #{needle}" unless source
     source.scan(/([a-zA-Z_:-]+)(?:="([^"]*)")?/).drop(1).to_h { |k, v| [k, v && CGI.unescapeHTML(v)] }
+  end
+
+  # Classes of the first rendered element, skipping a wrapping <template>.
+  def root_class_list(html)
+    html.scan(/<(\w+)[^>]*\sclass="([^"]*)"/).find { |tag, _| tag != "template" }[1].split
   end
 end

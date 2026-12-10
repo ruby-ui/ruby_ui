@@ -154,4 +154,26 @@ class RubyUI::SheetTest < ComponentTest
     assert_includes output, "data-[state=closed]:fill-mode-forwards"
     assert_includes output, "data-[state=closed]:backdrop:fill-mode-forwards"
   end
+
+  # Top-layer content still inherits CSS from its DOM parent, e.g. a TableCell (#687).
+  def test_sheet_content_resets_inherited_text_align_and_white_space
+    classes = root_class_list(phlex { RubyUI.SheetContent { "Body" } })
+
+    assert_includes classes, "text-start"
+    assert_includes classes, "whitespace-normal"
+  end
+
+  def test_sheet_content_lets_the_caller_override_text_align
+    classes = root_class_list(phlex { RubyUI.SheetContent(class: "text-right") { "Body" } })
+
+    assert_includes classes, "text-right"
+    refute_includes classes, "text-start"
+  end
+
+  private
+
+  # Classes of the first rendered element, skipping a wrapping <template>.
+  def root_class_list(html)
+    html.scan(/<(\w+)[^>]*\sclass="([^"]*)"/).find { |tag, _| tag != "template" }[1].split
+  end
 end

@@ -24,4 +24,18 @@ class CliMapTest < Minitest::Test
     assert_equal "HTML", result["divergences"].first["dimension"]
     assert_empty run_cli("divergences", "not_a_component")["divergences"]
   end
+
+  # Combobox registers both of its null props as intentional divergences.
+  def test_map_splits_null_props_by_divergence
+    result = run_cli("map", "combobox")
+    assert_empty result["missing_props"]
+    assert_equal ["ComboboxContent.anchor", "ComboboxChip.showRemove"], result["intentional_props"]
+  end
+
+  # Tooltip has no Props divergence, so its null props stay missing.
+  def test_map_lists_unregistered_null_props_as_missing
+    result = run_cli("map", "tooltip")
+    assert_equal ["Tooltip.open", "Tooltip.onOpenChange"], result["missing_props"]
+    assert_empty result["intentional_props"]
+  end
 end

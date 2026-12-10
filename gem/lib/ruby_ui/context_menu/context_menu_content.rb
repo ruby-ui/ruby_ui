@@ -42,7 +42,7 @@ module RubyUI
         },
         class: [
           "fixed inset-auto m-0 border-0 z-50 max-h-(--available-height) origin-(--transform-origin)",
-          "overflow-x-hidden overflow-y-auto outline-none",
+          "overflow-x-hidden overflow-y-auto outline-none text-start whitespace-normal",
           "bg-popover text-popover-foreground ring-1 ring-foreground/10 min-w-36 rounded-md p-1 shadow-md duration-100",
           "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95",
           "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:fill-mode-forwards",

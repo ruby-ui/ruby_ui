@@ -195,7 +195,7 @@ class DivergencesTest < Minitest::Test
   def test_match_only_for_look_or_aria
     entries = match_entry(look_match).map { |e| e.merge("dimension" => "HTML") }
     error = assert_raises(ShadcnAudit::ConfigError) { ShadcnAudit::Divergences.new(entries) }
-    assert_match(/match is only for Look or ARIA/, error.message)
+    assert_match(/match is only for Look, ARIA or Props/, error.message)
   end
 
   def test_look_match_needs_property
@@ -226,5 +226,38 @@ class DivergencesTest < Minitest::Test
     match = look_match.merge("attribute" => "aria-expanded")
     error = assert_raises(ShadcnAudit::ConfigError) { ShadcnAudit::Divergences.new(match_entry(match)) }
     assert_match(/Look match must use property only/, error.message)
+  end
+
+  def props_entry(match = {"props" => ["Popover.open", "Popover.modal"]})
+    [{"component" => "popover", "dimension" => "Props", "rubyui" => "open: is the initial state only",
+      "shadcn" => "open (controlled) and modal", "reason" => "Server-rendered.", "since" => "2026-11-04", "match" => match}]
+  end
+
+  def test_props_status_splits_registered_from_missing
+    divergences = ShadcnAudit::Divergences.new(props_entry)
+    status = divergences.props_status("popover", {"Popover" => {"open" => nil, "defaultOpen" => "open", "onOpenChange" => nil, "modal" => nil}})
+    assert_equal ["Popover.onOpenChange"], status["missing_props"]
+    assert_equal ["Popover.open", "Popover.modal"], status["intentional_props"]
+  end
+
+  def test_props_status_without_entries_keeps_every_null_missing
+    status = ShadcnAudit::Divergences.new([]).props_status("popover", {"Popover" => {"open" => nil, "side" => "side"}})
+    assert_equal ["Popover.open"], status["missing_props"]
+    assert_empty status["intentional_props"]
+  end
+
+  def test_props_status_refuses_a_registered_prop_the_map_maps
+    divergences = ShadcnAudit::Divergences.new(props_entry)
+    error = assert_raises(ShadcnAudit::ConfigError) do
+      divergences.props_status("popover", {"Popover" => {"open" => "open", "modal" => nil}})
+    end
+    assert_match(%r{match props Popover\.open are not null in audit/component_map/popover\.yml}, error.message)
+  end
+
+  def test_props_match_needs_part_dot_prop_list
+    [{"props" => []}, {"props" => ["open"]}, {"props" => "Popover.open"}, {"part" => "Popover", "props" => ["Popover.open"]}].each do |match|
+      error = assert_raises(ShadcnAudit::ConfigError) { ShadcnAudit::Divergences.new(props_entry(match)) }
+      assert_match(/Props match needs props: \[Part\.prop, \.\.\.\]/, error.message)
+    end
   end
 end
