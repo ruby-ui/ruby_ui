@@ -273,10 +273,10 @@ GEM
       io-console (~> 0.9)
     reverse_markdown (3.1.0)
       nokogiri
-    rexml (3.4.4)
+    rexml (3.4.7)
     rouge (5.1.0)
       strscan (~> 3.1)
-    rss (0.3.3)
+    rss (0.3.4)
       rexml
     rubocop (1.91.0)
       json (>= 2.3)
@@ -374,7 +374,7 @@ DEPENDENCIES
   puma (= 8.2.0)
   rails (= 8.1.4.1)
   rouge (~> 5.1)
-  rss (= 0.3.3)
+  rss (= 0.3.4)
   ruby_ui!
   ruby_ui-mcp!
   selenium-webdriver
