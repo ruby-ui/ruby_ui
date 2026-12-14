@@ -9,9 +9,9 @@ let commandCount = 0;
 // Follows the APG combobox pattern with a listbox popup: focus stays in the
 // input, the active option is announced through aria-activedescendant and
 // marked aria-selected="true" + data-selected. The first visible option is
-// active on connect and after every search; ArrowUp/ArrowDown move it (wrapping
-// only with loop: true), Home/End jump to the ends, the pointer moves it too,
-// and Enter or a click selects it.
+// active on connect and after every search; ArrowUp/ArrowDown and Ctrl+P/Ctrl+N
+// move it (wrapping only with loop: true), Home/End jump to the ends, the pointer
+// moves it too, and Enter or a click selects it.
 export default class extends Controller {
   static targets = ["input", "list", "item", "group", "heading", "separator", "empty"];
   static values = { loop: { type: Boolean, default: false } };
@@ -115,6 +115,16 @@ export default class extends Controller {
 
   inputKeydown(event) {
     if (event.isComposing) return;
+
+    // Emacs-style Ctrl+N / Ctrl+P move like ArrowDown / ArrowUp, as in cmdk's vim bindings.
+    if (event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+      const step = { n: 1, p: -1 }[event.key.toLowerCase()];
+      if (step) {
+        event.preventDefault();
+        this.move(step);
+        return;
+      }
+    }
 
     switch (event.key) {
       case "ArrowDown":

@@ -8,7 +8,7 @@ class Views::Docs::Command < Views::Base
 
       Heading(level: 2) { "Usage" }
 
-      render Docs::VisualCodeExample.new(title: "Inline", description: "Command works on the page too. Typing filters the items, the first match is active, the arrow keys, Home and End move through them and Enter selects. CommandSeparator hides while searching.", context: self) do
+      render Docs::VisualCodeExample.new(title: "Inline", description: "Command works on the page too. Typing filters the items, the first match is active, the arrow keys (or Ctrl+N and Ctrl+P), Home and End move through them and Enter selects. CommandSeparator hides while searching.", context: self) do
         <<~RUBY
           div(class: "w-full max-w-md rounded-xl ring-1 ring-foreground/10") do
             Command do
