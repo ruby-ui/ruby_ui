@@ -253,9 +253,12 @@ export default class extends Controller {
     this.hidePopover();
   };
 
+  // composedPath() is fixed at dispatch, so a click inside still counts when its
+  // target was removed on the way up (a Calendar re-rendering its days).
   handleOutsideClick = (event) => {
-    if (!this.isOpen || this.element.contains(event.target)) return;
-    if (this.openContent?.contains(event.target)) return;
+    if (!this.isOpen) return;
+    const path = event.composedPath();
+    if (path.includes(this.element) || path.includes(this.openContent)) return;
     this.hidePopover();
   };
 
