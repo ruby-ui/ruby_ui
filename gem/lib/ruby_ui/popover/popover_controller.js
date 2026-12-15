@@ -384,8 +384,12 @@ export default class extends Controller {
     const sideOffset = Number(content.dataset.sideOffset ?? 4);
     const alignOffset = Number(content.dataset.alignOffset ?? 0);
 
+    // absolute, not fixed: the content lives in the top layer, where absolute
+    // is relative to the document, so page scroll carries it along with the
+    // trigger in the same frame. fixed left it behind until autoUpdate's scroll
+    // handler caught up.
     computePosition(trigger, content, {
-      strategy: "fixed",
+      strategy: "absolute",
       placement,
       middleware: [
         // alignmentAxis flips the offset for align: :end, as Base UI does.
