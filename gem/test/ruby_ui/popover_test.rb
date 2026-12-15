@@ -89,7 +89,16 @@ class RubyUI::PopoverTest < ComponentTest
       text-sm shadow-md duration-100 w-72 origin-(--transform-origin) [&:not(:popover-open)]:hidden].each do |token|
       assert_includes classes, token
     end
-    %w[border bg-background p-1 absolute].each { |token| refute_includes classes, token }
+    %w[border bg-background p-1 fixed].each { |token| refute_includes classes, token }
+  end
+
+  # In the top layer, absolute is relative to the document, so page scroll moves
+  # the content with its trigger; no transition, so a reposition never trails.
+  def test_content_scrolls_with_the_page
+    classes = tag(phlex { RubyUI.PopoverContent }, 'data-slot="popover-content"')["class"].split
+
+    assert_includes classes, "absolute"
+    assert_includes classes, "transition-none"
   end
 
   # The exit animation holds its last frame until the controller hides the popover.

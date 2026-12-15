@@ -253,9 +253,12 @@ export default class extends Controller {
     this.hidePopover();
   };
 
+  // composedPath() is fixed at dispatch, so a click inside still counts when its
+  // target was removed on the way up (a Calendar re-rendering its days).
   handleOutsideClick = (event) => {
-    if (!this.isOpen || this.element.contains(event.target)) return;
-    if (this.openContent?.contains(event.target)) return;
+    if (!this.isOpen) return;
+    const path = event.composedPath();
+    if (path.includes(this.element) || path.includes(this.openContent)) return;
     this.hidePopover();
   };
 
@@ -384,8 +387,12 @@ export default class extends Controller {
     const sideOffset = Number(content.dataset.sideOffset ?? 4);
     const alignOffset = Number(content.dataset.alignOffset ?? 0);
 
+    // absolute, not fixed: the content lives in the top layer, where absolute
+    // is relative to the document, so page scroll carries it along with the
+    // trigger in the same frame. fixed left it behind until autoUpdate's scroll
+    // handler caught up.
     computePosition(trigger, content, {
-      strategy: "fixed",
+      strategy: "absolute",
       placement,
       middleware: [
         // alignmentAxis flips the offset for align: :end, as Base UI does.
