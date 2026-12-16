@@ -94,6 +94,13 @@ class RubyUI::NativeSelectTest < ComponentTest
     refute_match("<span", output)
   end
 
+  def test_select_drops_the_forms_plugin_chevron
+    select_classes = classes(tag(phlex { RubyUI.NativeSelect }, "select"))
+
+    assert_includes select_classes, "bg-none"
+    assert_includes select_classes, "bg-transparent"
+  end
+
   def test_icon_block_replaces_chevron
     output = phlex { RubyUI.NativeSelectIcon { "v" } }
 

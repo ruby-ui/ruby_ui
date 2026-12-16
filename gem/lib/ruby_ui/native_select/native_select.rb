@@ -33,7 +33,7 @@ module RubyUI
           action: "change->ruby-ui--form-field#onChange invalid->ruby-ui--form-field#onInvalid"
         },
         class: [
-          "h-9 w-full min-w-0 appearance-none rounded-md border border-input bg-transparent py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] outline-none select-none data-[size=sm]:h-8 dark:bg-input/30 dark:hover:bg-input/50",
+          "h-9 w-full min-w-0 appearance-none rounded-md border border-input bg-transparent bg-none py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] outline-none select-none data-[size=sm]:h-8 dark:bg-input/30 dark:hover:bg-input/50",
           "placeholder:text-muted-foreground",
           "selection:bg-primary selection:text-primary-foreground",
           "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
