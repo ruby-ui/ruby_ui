@@ -148,6 +148,9 @@ export default class extends Controller {
     } finally {
       this.remounting = false;
     }
+    // A morph resets the open value to the server's, and lost content can't reopen.
+    if (wasOpen && this.isOpen) this.openValue = true;
+    if (wasOpen && !this.isOpen) this.setOpenValue(false);
   }
 
   // --- aria-describedby ---------------------------------------------------------
