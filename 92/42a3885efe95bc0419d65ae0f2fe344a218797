@@ -1,0 +1,21 @@
+gem/lib/ruby_ui/tooltip/tooltip_controller.js
+  s_d2da1734be3655::t_5f071c45a5ca69 39,48,257-263
+mcp/data/registry/components/tooltip.json
+  s_d2da1734be3655::t_ea7bb5016c2b58 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9242a3885efe95bc0419d65ae0f2fe344a218797",
+  "prompts": {},
+  "sessions": {
+    "s_d2da1734be3655": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8d4af983-80fb-496b-adb1-5e3a0b42400e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jackson Pires <jackson.pires@gmail.com>"
+    }
+  }
+}
