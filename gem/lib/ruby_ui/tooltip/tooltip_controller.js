@@ -36,6 +36,7 @@ export default class extends Controller {
 
   connect() {
     document.addEventListener("turbo:before-cache", this.handleBeforeCache);
+    this.element.addEventListener("turbo:morph-element", this.handleMorph);
     this.mount();
     if (this.openValue && !this.disabledValue) this.open();
     this.ready = true;
@@ -44,6 +45,7 @@ export default class extends Controller {
   disconnect() {
     this.ready = false;
     document.removeEventListener("turbo:before-cache", this.handleBeforeCache);
+    this.element.removeEventListener("turbo:morph-element", this.handleMorph);
     this.unmount();
     // Stimulus reuses this instance if the element comes back.
     this.pointerInside = false;
@@ -251,6 +253,13 @@ export default class extends Controller {
   handleBeforeCache = () => {
     // The snapshot keeps the <template>; connect() places a fresh copy on restore.
     this.unmount();
+  };
+
+  // A morph drops the copy, which the server's HTML does not have, and leaves
+  // this controller connected: place a fresh one.
+  handleMorph = (event) => {
+    if (event.target !== this.element) return;
+    if (this.popup && !this.popup.isConnected) this.remount();
   };
 
   isRendered(element) {
