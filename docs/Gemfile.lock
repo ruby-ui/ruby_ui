@@ -109,7 +109,7 @@ GEM
     base64 (0.3.0)
     bigdecimal (4.1.4)
     bindex (0.8.1)
-    bootsnap (1.26.2)
+    bootsnap (1.27.0)
       msgpack (~> 1.5)
     builder (3.3.0)
     capybara (3.40.0)
@@ -177,7 +177,7 @@ GEM
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
-    msgpack (1.8.7)
+    msgpack (1.8.8)
     net-imap (0.6.8)
       date
       net-protocol
