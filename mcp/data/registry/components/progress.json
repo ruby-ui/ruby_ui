@@ -29,7 +29,7 @@
     "gems": []
   },
   "install_command": "rails g ruby_ui:component Progress",
-  "docs_markdown": "# Progress\n\nDisplays an indicator showing the completion progress of a task, typically displayed as a progress bar.\n\n### Example\n\n```ruby\nProgress(value: 50, class: \"w-[60%]\", aria: {label: \"Progress\"})\n```\n\n### With label\n\n```ruby\nProgress(value: 56, class: \"w-[60%]\") do\n  ProgressLabel { \"Upload progress\" }\n  ProgressValue()\nend\n```\n\n### Min and max\n\n```ruby\nProgress(value: 3, max: 7, class: \"w-[60%]\", aria: {valuetext: \"Step 3 of 7\"}) do\n  ProgressLabel { \"Onboarding\" }\n  ProgressValue { |_formatted, value| \"\\#{value.to_i} of 7\" }\nend\n```\n\n### Indeterminate\n\n```ruby\nProgress(value: nil, class: \"w-[60%]\") do\n  ProgressLabel { \"Preparing export\" }\nend\n```\n\n### With custom indicator color\n\n```ruby\nProgress(value: 35, class: \"w-[60%] **:data-[slot=progress-indicator]:bg-green-600\", aria: {label: \"Progress\"})\n```",
+  "docs_markdown": "# Progress\n\nDisplays an indicator showing the completion progress of a task, typically displayed as a progress bar.\n\n### Example\n\n```ruby\nProgress(value: 50, class: \"w-[60%]\", aria: {label: \"Progress\"})\n```\n\n### With label\n\n```ruby\nProgress(value: 56, class: \"w-[60%]\") do\n  ProgressLabel { \"Upload progress\" }\n  ProgressValue()\nend\n```\n\n### Min and max\n\n```ruby\nProgress(value: 3, max: 7, class: \"w-[60%]\", aria: {valuetext: \"Step 3 of 7\"}) do\n  ProgressLabel { \"Onboarding\" }\n  ProgressValue { |_formatted, value| \"#{value.to_i} of 7\" }\nend\n```\n\n### Indeterminate\n\n```ruby\nProgress(value: nil, class: \"w-[60%]\") do\n  ProgressLabel { \"Preparing export\" }\nend\n```\n\n### With custom indicator color\n\n```ruby\nProgress(value: 35, class: \"w-[60%] **:data-[slot=progress-indicator]:bg-green-600\", aria: {label: \"Progress\"})\n```",
   "examples": [
     {
       "title": "Example",
@@ -43,7 +43,7 @@
     },
     {
       "title": "Min and max",
-      "code": "Progress(value: 3, max: 7, class: \"w-[60%]\", aria: {valuetext: \"Step 3 of 7\"}) do\n  ProgressLabel { \"Onboarding\" }\n  ProgressValue { |_formatted, value| \"\\#{value.to_i} of 7\" }\nend\n",
+      "code": "Progress(value: 3, max: 7, class: \"w-[60%]\", aria: {valuetext: \"Step 3 of 7\"}) do\n  ProgressLabel { \"Onboarding\" }\n  ProgressValue { |_formatted, value| \"#{value.to_i} of 7\" }\nend\n",
       "language": "ruby"
     },
     {
