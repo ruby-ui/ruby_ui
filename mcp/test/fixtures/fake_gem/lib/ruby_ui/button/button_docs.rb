@@ -16,7 +16,7 @@ class Views::Docs::Button
 
     render Docs::VisualCodeExample.new(title: "Primary", context: self) do
       <<~RUBY
-        Button(variant: :primary) { "Primary" }
+        Button(variant: :primary) { "Save \#{name} (\#{count})" }
       RUBY
     end
   end

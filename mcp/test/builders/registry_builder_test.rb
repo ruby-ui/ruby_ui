@@ -27,6 +27,16 @@ class RegistryBuilderTest < Minitest::Test
     assert_equal "ruby", button[:examples][0][:language]
   end
 
+  def test_restores_interpolation_in_example_code_and_markdown
+    fixture = File.expand_path("../fixtures/fake_gem", __dir__)
+    registry = RubyUI::MCP::Builders::RegistryBuilder.new(gem_path: fixture).build
+    button = registry[:components][:button]
+
+    expected = %(Button(variant: :primary) { "Save \#{name} (\#{count})" })
+    assert_equal expected, button[:examples][1][:code].strip
+    assert_includes button[:docs_markdown], expected
+  end
+
   def test_docs_markdown_contains_header_and_examples
     fixture = File.expand_path("../fixtures/fake_gem", __dir__)
     registry = RubyUI::MCP::Builders::RegistryBuilder.new(gem_path: fixture).build

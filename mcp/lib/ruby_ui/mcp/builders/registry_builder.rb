@@ -183,8 +183,8 @@ module RubyUI
                   body_lines << lines[k]
                   k += 1
                 end
-                # strip common leading whitespace (squiggly heredoc)
-                code = dedent(body_lines)
+                # Restore interpolation escaped for the outer heredoc without evaluating the example.
+                code = dedent(body_lines).gsub('\#{', '#{')
                 lang = heredoc_lang.downcase == "ruby" ? "ruby" : heredoc_lang.downcase
 
                 examples << {title: title, code: code, language: lang}
