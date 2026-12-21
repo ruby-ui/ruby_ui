@@ -18,11 +18,11 @@ class Views::Docs::Chart < Views::Base
       Heading(level: 2) { "Usage" }
 
       Text do
-        plain "Datasets are colored with the "
+        plain "Dataset colors cycle through the "
         InlineCode { "--chart-1" }
         plain " to "
         InlineCode { "--chart-5" }
-        plain " theme variables, in order. Pie, doughnut and polar area charts color each slice instead. Colors set on a dataset take precedence."
+        plain " theme variables, repeating after five datasets. Pie, doughnut and polar area charts use the same cycle for slices instead. Colors set on a dataset take precedence."
       end
 
       render Docs::VisualCodeExample.new(title: "Bar Chart", context: self) do
