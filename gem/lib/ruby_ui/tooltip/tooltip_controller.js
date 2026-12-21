@@ -157,12 +157,19 @@ export default class extends Controller {
 
   // The element inside the trigger that receives focus (the Button), else the wrapper.
   // Skips what the keyboard never reaches, such as the hidden radio inside a
-  // ComboboxItem: the tooltip would sit against a 1px box at its edge.
+  // ComboboxItem: the tooltip would sit against a 1px box at its edge. A copy
+  // hidden with display: none loses to one that is laid out; inside a closed
+  // menu nothing is yet, so the first reachable one stays.
   controlFor(trigger) {
+    const hiddenInTrigger = (element) => {
+      const hidden = element.closest('[aria-hidden="true"]');
+      return Boolean(hidden && trigger.contains(hidden));
+    };
     const reachable = (element) =>
-      element.matches(FOCUSABLE) && element.tabIndex >= 0 && element.type !== "hidden" && !element.closest('[aria-hidden="true"]');
+      element.matches(FOCUSABLE) && element.tabIndex >= 0 && element.type !== "hidden" && !hiddenInTrigger(element);
     if (reachable(trigger)) return trigger;
-    return [...trigger.querySelectorAll(FOCUSABLE)].find(reachable) || trigger;
+    const candidates = [...trigger.querySelectorAll(FOCUSABLE)].filter(reachable);
+    return candidates.find((element) => element.getClientRects().length > 0) || candidates[0] || trigger;
   }
 
   // Adds the content's id to the control's aria-describedby, keeping a
