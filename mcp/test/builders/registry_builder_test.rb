@@ -50,6 +50,31 @@ class RegistryBuilderTest < Minitest::Test
     assert_match(/```ruby/, md)
   end
 
+  def test_renders_text_blocks_as_markdown_paragraphs
+    fixture = File.expand_path("../fixtures/fake_gem", __dir__)
+    registry = RubyUI::MCP::Builders::RegistryBuilder.new(gem_path: fixture).build
+    md = registry[:components][:button][:docs_markdown]
+
+    assert_includes md, <<~MARKDOWN
+      Read the [button guide](https://example.org/buttons) for "primary" and `variant`.
+
+      Set `type` on the button.
+
+      ### Example
+    MARKDOWN
+  end
+
+  def test_skips_entire_unsupported_and_interpolated_text_blocks
+    fixture = File.expand_path("../fixtures/fake_gem", __dir__)
+    registry = RubyUI::MCP::Builders::RegistryBuilder.new(gem_path: fixture).build
+    md = registry[:components][:button][:docs_markdown]
+
+    refute_includes md, "Unsupported paragraph"
+    refute_includes md, "Nested label"
+    refute_includes md, "Nested paragraph"
+    refute_match(/#\{(?:button_label|command|path|label)\}/, md)
+  end
+
   def test_write_splits_one_file_per_component_and_round_trips
     fixture = File.expand_path("../fixtures/fake_gem", __dir__)
     Dir.mktmpdir do |dir|

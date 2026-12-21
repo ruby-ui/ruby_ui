@@ -21,7 +21,7 @@
     "gems": []
   },
   "install_command": "rails g ruby_ui:component MaskedInput",
-  "docs_markdown": "# MaskedInput\n\nDisplays a form input field with applied mask.\n\n## Usage\n\n### Phone number\n\n```ruby\ndiv(class: 'grid w-full max-w-sm items-center gap-1.5') do\n  MaskedInput(inputmode: \"numeric\", data: {maska: \"(##) #####-####\"})\nend\n```\n\n### Hex color code\n\n```ruby\ndiv(class: 'grid w-full max-w-sm items-center gap-1.5') do\n  MaskedInput(data: {maska: \"!#HHHHHH\", maska_tokens: \"H:[0-9a-fA-F]\"})\nend\n```\n\n### CPF / CNPJ\n\n```ruby\ndiv(class: 'grid w-full max-w-sm items-center gap-1.5') do\n  MaskedInput(inputmode: \"numeric\", data: {maska: \"['###.###.###-##', '##.###.###/####-##']\"})\nend\n```",
+  "docs_markdown": "# MaskedInput\n\nDisplays a form input field with applied mask.\n\n## Usage\n\nFor advanced usage, check out the [Maska website](https://beholdr.github.io/maska/v3).\n\n### Phone number\n\n```ruby\ndiv(class: 'grid w-full max-w-sm items-center gap-1.5') do\n  MaskedInput(inputmode: \"numeric\", data: {maska: \"(##) #####-####\"})\nend\n```\n\n### Hex color code\n\n```ruby\ndiv(class: 'grid w-full max-w-sm items-center gap-1.5') do\n  MaskedInput(data: {maska: \"!#HHHHHH\", maska_tokens: \"H:[0-9a-fA-F]\"})\nend\n```\n\n### CPF / CNPJ\n\n```ruby\ndiv(class: 'grid w-full max-w-sm items-center gap-1.5') do\n  MaskedInput(inputmode: \"numeric\", data: {maska: \"['###.###.###-##', '##.###.###/####-##']\"})\nend\n```",
   "examples": [
     {
       "title": "Phone number",

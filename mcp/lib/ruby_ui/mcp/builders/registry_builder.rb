@@ -148,6 +148,19 @@ module RubyUI
               next
             end
 
+            if (m = line.match(/^([ \t]*)Text do\s*$/))
+              # Consume the entire block even if a nested call isn't supported.
+              closing = "#{m[1]}end"
+              first = i + 1
+              i = first
+              i += 1 while i < lines.length && lines[i].rstrip != closing
+              if i < lines.length && (text = text_paragraph(lines[first...i]))
+                markdown << "#{text}\n\n" unless text.empty?
+              end
+              i += 1
+              next
+            end
+
             # VisualCodeExample.new(...)
             if line.match(/VisualCodeExample\.new\(/)
               # collect full invocation (may span multiple lines until closing paren + do)
@@ -206,6 +219,31 @@ module RubyUI
           end
 
           {markdown: markdown.strip, examples: examples}
+        end
+
+        # Render only literal fragments. Dynamic content would leave a partial paragraph.
+        def text_paragraph(lines)
+          text = +""
+          lines.each do |source|
+            line = source.strip
+            next if line.empty?
+            return nil if line.match?(/#(?:\{|@|\$)/)
+
+            if (m = line.match(/\Aplain\s+"((?:[^"\\]|\\.)*)"\z/))
+              text << m[1]
+            elsif (m = line.match(/\A(InlineLink|InlineCode|code)(?:\((.*)\))?\s*\{\s*"((?:[^"\\]|\\.)*)"\s*\}\z/))
+              if m[1] == "InlineLink"
+                href = extract_kwarg(m[2].to_s, "href")
+                return nil unless href
+                text << "[#{m[3]}](#{href})"
+              else
+                text << "`#{m[3]}`"
+              end
+            else
+              return nil
+            end
+          end
+          text.strip.gsub(/\\(["\\])/, '\\1')
         end
 
         def extract_kwarg(str, key)

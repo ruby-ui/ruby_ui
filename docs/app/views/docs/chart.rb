@@ -10,7 +10,7 @@ class Views::Docs::Chart < Views::Base
       Text do
         plain "RubyUI uses "
         InlineLink(href: "https://www.chartjs.org/") { "Chart.js" }
-        plain " to render charts. Chart.js is a free open-source JavaScript library for data visualization, which supports 8 chart types: bar, line, area, pie, bubble, radar, polar, and scatter. If you're unfamiliar with Chart.js. We recommend the "
+        plain " to render charts. Chart.js supports bar, line, doughnut, pie, bubble, radar, polar area, and scatter charts. If you're unfamiliar with Chart.js, we recommend the "
         InlineLink(href: "https://www.chartjs.org/docs/latest/getting-started/") { "Getting Started guide" }
         plain ". "
       end
@@ -18,11 +18,11 @@ class Views::Docs::Chart < Views::Base
       Heading(level: 2) { "Usage" }
 
       Text do
-        plain "Datasets are colored with the "
+        plain "Dataset colors cycle through the "
         InlineCode { "--chart-1" }
         plain " to "
         InlineCode { "--chart-5" }
-        plain " theme variables, in order. Pie, doughnut and polar area charts color each slice instead. Colors set on a dataset take precedence."
+        plain " theme variables, repeating after five datasets. Pie, doughnut and polar area charts use the same cycle for slices instead. Colors set on a dataset take precedence."
       end
 
       render Docs::VisualCodeExample.new(title: "Bar Chart", context: self) do
