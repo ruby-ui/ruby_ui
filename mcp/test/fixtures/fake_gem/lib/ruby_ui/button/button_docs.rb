@@ -24,7 +24,27 @@ class Views::Docs::Button
 
     Text do
       plain "Unsupported paragraph: "
-      plain button_label
+      if button_label
+        Text { "Nested label" }
+      end
+      P { "Nested paragraph" }
+    end
+
+    Text do
+      plain "Read #{button_label}"
+    end
+
+    Text do
+      plain "Run "
+      InlineCode { "bin/#{command}" }
+    end
+
+    Text do
+      InlineLink(href: "https://example.org/#{path}") { "Read more" }
+    end
+
+    Text do
+      InlineLink(href: "https://example.org") { "Read #{label}" }
     end
 
     render Docs::VisualCodeExample.new(title: "Example", context: self) do

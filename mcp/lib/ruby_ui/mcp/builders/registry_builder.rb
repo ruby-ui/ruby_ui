@@ -148,9 +148,16 @@ module RubyUI
               next
             end
 
-            if line.strip == "Text do" && (paragraph = text_paragraph(lines, i + 1))
-              text, i = paragraph
-              markdown << "#{text}\n\n" unless text.empty?
+            if (m = line.match(/^([ \t]*)Text do\s*$/))
+              # Consume the entire block even if a nested call isn't supported.
+              closing = "#{m[1]}end"
+              first = i + 1
+              i = first
+              i += 1 while i < lines.length && lines[i].rstrip != closing
+              if i < lines.length && (text = text_paragraph(lines[first...i]))
+                markdown << "#{text}\n\n" unless text.empty?
+              end
+              i += 1
               next
             end
 
@@ -214,30 +221,29 @@ module RubyUI
           {markdown: markdown.strip, examples: examples}
         end
 
-        # Only render complete paragraphs of static text. Leave other blocks to the outer parser.
-        def text_paragraph(lines, i)
+        # Render only literal fragments. Dynamic content would leave a partial paragraph.
+        def text_paragraph(lines)
           text = +""
-          while i < lines.length
-            line = lines[i].strip
-            i += 1
+          lines.each do |source|
+            line = source.strip
             next if line.empty?
-            return [text.strip.gsub(/\\(["\\])/, '\\1'), i] if line == "end"
+            return nil if line.match?(/#(?:\{|@|\$)/)
 
             if (m = line.match(/\Aplain\s+"((?:[^"\\]|\\.)*)"\z/))
               text << m[1]
             elsif (m = line.match(/\A(InlineLink|InlineCode|code)(?:\((.*)\))?\s*\{\s*"((?:[^"\\]|\\.)*)"\s*\}\z/))
               if m[1] == "InlineLink"
                 href = extract_kwarg(m[2].to_s, "href")
-                return unless href
+                return nil unless href
                 text << "[#{m[3]}](#{href})"
               else
                 text << "`#{m[3]}`"
               end
             else
-              return
+              return nil
             end
           end
-          nil
+          text.strip.gsub(/\\(["\\])/, '\\1')
         end
 
         def extract_kwarg(str, key)
