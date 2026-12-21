@@ -8,6 +8,25 @@ class Views::Docs::Button
 
     Text { "Pass variant: \"primary\" for the main one." }
 
+    Text do
+      plain "Read the "
+      InlineLink(href: "https://example.org/buttons", target: "_blank") { "button guide" }
+      plain " for \"primary\" and "
+      InlineCode { "variant" }
+      plain "."
+    end
+
+    Text do
+      plain "Set "
+      code(class: "font-mono") { "type" }
+      plain " on the button."
+    end
+
+    Text do
+      plain "Unsupported paragraph: "
+      plain button_label
+    end
+
     render Docs::VisualCodeExample.new(title: "Example", context: self) do
       <<~RUBY
         Button { "Button" }

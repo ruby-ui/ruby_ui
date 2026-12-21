@@ -148,6 +148,12 @@ module RubyUI
               next
             end
 
+            if line.strip == "Text do" && (paragraph = text_paragraph(lines, i + 1))
+              text, i = paragraph
+              markdown << "#{text}\n\n" unless text.empty?
+              next
+            end
+
             # VisualCodeExample.new(...)
             if line.match(/VisualCodeExample\.new\(/)
               # collect full invocation (may span multiple lines until closing paren + do)
@@ -206,6 +212,32 @@ module RubyUI
           end
 
           {markdown: markdown.strip, examples: examples}
+        end
+
+        # Only render complete paragraphs of static text. Leave other blocks to the outer parser.
+        def text_paragraph(lines, i)
+          text = +""
+          while i < lines.length
+            line = lines[i].strip
+            i += 1
+            next if line.empty?
+            return [text.strip.gsub(/\\(["\\])/, '\\1'), i] if line == "end"
+
+            if (m = line.match(/\Aplain\s+"((?:[^"\\]|\\.)*)"\z/))
+              text << m[1]
+            elsif (m = line.match(/\A(InlineLink|InlineCode|code)(?:\((.*)\))?\s*\{\s*"((?:[^"\\]|\\.)*)"\s*\}\z/))
+              if m[1] == "InlineLink"
+                href = extract_kwarg(m[2].to_s, "href")
+                return unless href
+                text << "[#{m[3]}](#{href})"
+              else
+                text << "`#{m[3]}`"
+              end
+            else
+              return
+            end
+          end
+          nil
         end
 
         def extract_kwarg(str, key)
