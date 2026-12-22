@@ -36,12 +36,14 @@ export default class extends Controller {
 
   connect() {
     this.closeToken = null
+    document.addEventListener("turbo:before-cache", this.handleBeforeCache)
     if (this.openValue) {
       this.open()
     }
   }
 
   disconnect() {
+    document.removeEventListener("turbo:before-cache", this.handleBeforeCache)
     this.closeToken = null
     this.releaseScroll()
   }
@@ -57,6 +59,18 @@ export default class extends Controller {
     this.scrollLocked = true
     document.body.classList.add("overflow-hidden")
     this.setTriggersExpanded(true)
+  }
+
+  // Turbo snapshots the page right after this event and `close` fires later,
+  // so clean up synchronously: the cache never keeps an open dialog or a locked body.
+  handleBeforeCache = () => {
+    if (!this.hasDialogTarget || !this.dialogTarget.open) return
+
+    this.closeToken = null
+    this.dialogTarget.close()
+    delete this.dialogTarget.dataset.state
+    this.releaseScroll()
+    this.setTriggersExpanded(false)
   }
 
   dismiss() {
