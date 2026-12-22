@@ -37,19 +37,19 @@ class Views::Docs::Spinner < Views::Base
         RUBY
       end
 
-      render Docs::VisualCodeExample.new(title: "Button", description: "The button carries the state, the spinner is decorative.", context: self) do
+      render Docs::VisualCodeExample.new(title: "Button", description: "The button carries the state, the spinner is decorative. Mark it with data-icon=\"inline-start\" or \"inline-end\" so the button tightens the padding on that side.", context: self) do
         <<~RUBY
           div(class: "flex flex-wrap items-center gap-4") do
-            Button(disabled: true, aria: {busy: "true"}, class: "gap-2") do
-              Spinner(label: nil)
+            Button(disabled: true, aria: {busy: "true"}) do
+              Spinner(label: nil, data: {icon: "inline-start"})
               plain "Loading..."
             end
-            Button(variant: :outline, disabled: true, aria: {busy: "true"}, class: "gap-2") do
-              Spinner(label: nil)
+            Button(variant: :outline, disabled: true, aria: {busy: "true"}) do
+              Spinner(label: nil, data: {icon: "inline-start"})
               plain "Please wait"
             end
-            Button(variant: :secondary, size: :sm, disabled: true, aria: {busy: "true"}, class: "gap-2") do
-              Spinner(label: nil, class: "size-3")
+            Button(variant: :secondary, size: :sm, disabled: true, aria: {busy: "true"}) do
+              Spinner(label: nil, data: {icon: "inline-start"})
               plain "Processing"
             end
           end
@@ -59,16 +59,16 @@ class Views::Docs::Spinner < Views::Base
       render Docs::VisualCodeExample.new(title: "Badge", context: self) do
         <<~RUBY
           div(class: "flex flex-wrap items-center gap-4") do
-            Badge(class: "gap-1.5") do
-              Spinner(label: nil, class: "size-3")
+            Badge do
+              Spinner(label: nil, data: {icon: "inline-start"})
               plain "Syncing"
             end
-            Badge(variant: :outline, class: "gap-1.5") do
-              Spinner(label: nil, class: "size-3")
+            Badge(variant: :outline) do
+              Spinner(label: nil, data: {icon: "inline-start"})
               plain "Updating"
             end
-            Badge(variant: :destructive, class: "gap-1.5") do
-              Spinner(label: nil, class: "size-3")
+            Badge(variant: :destructive) do
+              Spinner(label: nil, data: {icon: "inline-start"})
               plain "Deleting"
             end
           end

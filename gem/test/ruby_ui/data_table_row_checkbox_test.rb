@@ -18,7 +18,7 @@ class RubyUI::DataTableRowCheckboxTest < ComponentTest
   def test_carries_stimulus_target_and_action
     output = phlex { RubyUI.DataTableRowCheckbox(value: 1) }
     assert_match(/data-ruby-ui--data-table-target="rowCheckbox"/, output)
-    assert_match(/data-action="[^"]*change->ruby-ui--data-table#toggleRow/, output)
+    assert_match(/data-action="[^"]*change-&gt;ruby-ui--data-table#toggleRow/, output)
   end
 
   def test_aria_label_contains_the_value

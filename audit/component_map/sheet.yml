@@ -1,0 +1,24 @@
+shadcn: sheet
+shadcn_sha: 8a3536678a528cc012b9e62484290e79d0be410f
+kind: modal
+docs_view: sheet
+parts:
+  Sheet: sheet
+  SheetTrigger: sheet-trigger
+  SheetContent: sheet-content
+  SheetHeader: sheet-header
+  SheetFooter: sheet-footer
+  SheetTitle: sheet-title
+  SheetDescription: sheet-description
+  SheetMiddle: null
+selectors:
+  Sheet: null
+  SheetTrigger: '[data-slot="sheet-trigger"] > button'
+  SheetContent: 'dialog[data-slot="sheet-content"]'
+  SheetHeader: '[data-slot="sheet-header"]'
+  SheetFooter: '[data-slot="sheet-footer"]'
+  SheetTitle: '[data-slot="sheet-title"]'
+  SheetDescription: '[data-slot="sheet-description"]'
+props:
+  Sheet: {open: open}
+  SheetContent: {side: side, showCloseButton: show_close_button}

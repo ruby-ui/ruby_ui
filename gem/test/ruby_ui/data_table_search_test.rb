@@ -24,7 +24,7 @@ class RubyUI::DataTableSearchTest < ComponentTest
     output = phlex { RubyUI.DataTableSearch(path: "/x") }
     assert_match(/data-controller="ruby-ui--data-table-search"/, output)
     assert_match(/data-ruby-ui--data-table-search-delay-value="300"/, output)
-    assert_match(/data-action="input->ruby-ui--data-table-search#submit"/, output)
+    assert_match(/data-action="input-&gt;ruby-ui--data-table-search#submit"/, output)
   end
 
   def test_debounce_500_sets_custom_delay

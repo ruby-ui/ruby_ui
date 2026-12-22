@@ -23,9 +23,21 @@ module RubyUI
           }
         end
 
-        def write(path)
-          FileUtils.mkdir_p(File.dirname(path))
-          File.write(path, JSON.pretty_generate(build) + "\n")
+        # Writes one JSON per component under <dir>/components/ plus
+        # <dir>/index.json with the version, so PRs that touch different
+        # components never edit the same file. Removes components the gem
+        # no longer has.
+        def write(dir)
+          registry = build
+          components_dir = File.join(dir, "components")
+          FileUtils.mkdir_p(components_dir)
+          File.write(File.join(dir, "index.json"), JSON.pretty_generate(version: registry[:version]) + "\n")
+          registry[:components].each do |slug, component|
+            File.write(File.join(components_dir, "#{slug}.json"), JSON.pretty_generate(component) + "\n")
+          end
+          current = registry[:components].keys.map { |slug| "#{slug}.json" }
+          stale = Dir.children(components_dir).grep(/\.json\z/) - current
+          FileUtils.rm_f(stale.map { |file| File.join(components_dir, file) })
         end
 
         private
@@ -129,9 +141,22 @@ module RubyUI
               next
             end
 
-            # P { "X" } or p { "X" } (standalone paragraph)
-            if (m = line.match(/\bP\s*\{\s*"([^"]+)"\s*\}/) || line.match(/\bp\s*\{\s*"([^"]+)"\s*\}/))
-              markdown << "#{m[1]}\n\n"
+            # P { "X" }, p { "X" } or Text { "X" } (standalone paragraph)
+            if (m = line.match(/\b(?:P|p|Text)\s*\{\s*"((?:[^"\\]|\\.)+)"\s*\}/))
+              markdown << "#{m[1].gsub(/\\(["\\])/, '\\1')}\n\n"
+              i += 1
+              next
+            end
+
+            if (m = line.match(/^([ \t]*)Text do\s*$/))
+              # Consume the entire block even if a nested call isn't supported.
+              closing = "#{m[1]}end"
+              first = i + 1
+              i = first
+              i += 1 while i < lines.length && lines[i].rstrip != closing
+              if i < lines.length && (text = text_paragraph(lines[first...i]))
+                markdown << "#{text}\n\n" unless text.empty?
+              end
               i += 1
               next
             end
@@ -197,6 +222,31 @@ module RubyUI
           {markdown: markdown.strip, examples: examples}
         end
 
+        # Render only literal fragments. Dynamic content would leave a partial paragraph.
+        def text_paragraph(lines)
+          text = +""
+          lines.each do |source|
+            line = source.strip
+            next if line.empty?
+            return nil if line.match?(/#(?:\{|@|\$)/)
+
+            if (m = line.match(/\Aplain\s+"((?:[^"\\]|\\.)*)"\z/))
+              text << m[1]
+            elsif (m = line.match(/\A(InlineLink|InlineCode|code)(?:\((.*)\))?\s*\{\s*"((?:[^"\\]|\\.)*)"\s*\}\z/))
+              if m[1] == "InlineLink"
+                href = extract_kwarg(m[2].to_s, "href")
+                return nil unless href
+                text << "[#{m[3]}](#{href})"
+              else
+                text << "`#{m[3]}`"
+              end
+            else
+              return nil
+            end
+          end
+          text.strip.gsub(/\\(["\\])/, '\\1')
+        end
+
         def extract_kwarg(str, key)
           # handles: key: "value" or key: 'value'
           if (m = str.match(/#{Regexp.escape(key)}:\s*["']([^"']+)["']/))
@@ -213,7 +263,8 @@ module RubyUI
             body << lines[k]
             k += 1
           end
-          [dedent(body), k]
+          # Restore interpolation escaped for the outer heredoc without evaluating the example.
+          [dedent(body).gsub('\#{', '#{'), k]
         end
 
         def dedent(lines)

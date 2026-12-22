@@ -1,8 +1,8 @@
-accordion:
-  js_packages:
-    - "motion"
-
 alert_dialog:
+  components:
+    - "Button"
+
+attachment:
   components:
     - "Button"
 
@@ -25,16 +25,23 @@ clipboard:
 codeblock:
   components:
     - "Button"
-    - "Clipboard"
 
   gems:
     - "rouge"
 
+collapsible:
+  components:
+    - "Button"
+
 combobox:
+  components:
+    - "Button"
   js_packages:
     - "@floating-ui/dom"
 
 command:
+  components:
+    - "Dialog"
   js_packages:
     - "fuse.js"
 
@@ -44,6 +51,8 @@ context_menu:
 
 date_picker:
   components:
+    - "Button"
+    - "Form"
     - "Input"
     - "Popover"
     - "Calendar"
@@ -54,17 +63,31 @@ data_table:
     - "Checkbox"
     - "DropdownMenu"
     - "Input"
-    - "NativeSelect"
+    - "Select"
     - "Pagination"
     - "Table"
+  js_packages:
+    - "@floating-ui/dom"
+
+dialog:
+  components:
+    - "Button"
 
 dropdown_menu:
   js_packages:
     - "@floating-ui/dom"
 
+form:
+  components:
+    - "Separator"
+
 hover_card:
   js_packages:
     - "@floating-ui/dom"
+
+link:
+  components:
+    - "Button"
 
 masked_input:
   components:
@@ -80,6 +103,7 @@ message:
 
 message_scroller:
   components:
+    - "Button"
     - "Message"
     - "Bubble"
 
@@ -95,7 +119,19 @@ select:
   js_packages:
     - "@floating-ui/dom"
 
+sidebar:
+  components:
+    - "Button"
+    - "Input"
+    - "Separator"
+    - "Sheet"
+    - "Skeleton"
+    - "Tooltip"
+
 toast:
+  components:
+    - "Button"
+
   js_packages: []
 
 tooltip:
