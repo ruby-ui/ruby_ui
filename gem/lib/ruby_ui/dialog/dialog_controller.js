@@ -13,12 +13,29 @@ export default class extends Controller {
     },
   }
 
+  // Target callbacks (they run before connect) also cover Turbo replacing only
+  // the <dialog> while the Dialog root stays.
+  dialogTargetConnected(dialog) {
+    // A Turbo cache snapshot keeps `open` but not modality; don't restore it half-open.
+    if (dialog.open && !dialog.matches(":modal")) dialog.close()
+    dialog.addEventListener("close", this.handleClose)
+    dialog.addEventListener("cancel", this.handleCancel)
+    dialog.addEventListener("keydown", this.handleKeydown)
+    this.wireAria()
+  }
+
+  dialogTargetDisconnected(dialog) {
+    dialog.removeEventListener("close", this.handleClose)
+    dialog.removeEventListener("cancel", this.handleCancel)
+    dialog.removeEventListener("keydown", this.handleKeydown)
+    this.closeToken = null
+    // Drop aria-expanded/aria-controls pointing at the dialog that just left.
+    this.setTriggersExpanded(false)
+    this.releaseScroll()
+  }
+
   connect() {
     this.closeToken = null
-    this.dialogTarget.addEventListener("close", this.handleClose)
-    this.dialogTarget.addEventListener("cancel", this.handleCancel)
-    this.dialogTarget.addEventListener("keydown", this.handleKeydown)
-    this.wireAria()
     if (this.openValue) {
       this.open()
     }
@@ -26,21 +43,17 @@ export default class extends Controller {
 
   disconnect() {
     this.closeToken = null
-    // The <dialog> may be removed before its root; the scroll lock is lifted either way.
-    if (this.hasDialogTarget) {
-      this.dialogTarget.removeEventListener("close", this.handleClose)
-      this.dialogTarget.removeEventListener("cancel", this.handleCancel)
-      this.dialogTarget.removeEventListener("keydown", this.handleKeydown)
-    }
     this.releaseScroll()
   }
 
   open(e) {
     e?.preventDefault()
+    if (!this.hasDialogTarget) return
+
     // Reopening during the exit animation invalidates the pending close.
     this.closeToken = null
     this.dialogTarget.dataset.state = "open"
-    if (!this.dialogTarget.matches(":modal")) this.dialogTarget.showModal()
+    if (!this.dialogTarget.open) this.dialogTarget.showModal()
     this.scrollLocked = true
     document.body.classList.add("overflow-hidden")
     this.setTriggersExpanded(true)

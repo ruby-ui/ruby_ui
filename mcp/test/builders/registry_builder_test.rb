@@ -50,6 +50,14 @@ class RegistryBuilderTest < Minitest::Test
     assert_match(/```ruby/, md)
   end
 
+  def test_renders_standalone_codeblocks_without_listing_them_as_examples
+    fixture = File.expand_path("../fixtures/fake_gem", __dir__)
+    button = RubyUI::MCP::Builders::RegistryBuilder.new(gem_path: fixture).build[:components][:button]
+
+    assert_includes button[:docs_markdown], %(```ruby\nButton(id: "save-\#{record.id}") { "Save" }\n```)
+    assert_equal 2, button[:examples].length
+  end
+
   def test_renders_text_blocks_as_markdown_paragraphs
     fixture = File.expand_path("../fixtures/fake_gem", __dir__)
     registry = RubyUI::MCP::Builders::RegistryBuilder.new(gem_path: fixture).build

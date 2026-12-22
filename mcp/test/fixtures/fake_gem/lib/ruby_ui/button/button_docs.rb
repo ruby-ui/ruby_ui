@@ -58,5 +58,9 @@ class Views::Docs::Button
         Button(variant: :primary) { "Save \#{name} (\#{count})" }
       RUBY
     end
+
+    Codeblock(<<~RUBY, syntax: :ruby)
+      Button(id: "save-\#{record.id}") { "Save" }
+    RUBY
   end
 end

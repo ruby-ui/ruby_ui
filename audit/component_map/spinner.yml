@@ -1,0 +1,14 @@
+shadcn: spinner
+shadcn_sha: b37b8de86abf8da35698ac8a0249118959330ed6
+kind: static
+docs_view: spinner
+parts:
+  Spinner: spinner
+selectors:
+  Spinner: '[data-slot="spinner"]'
+props:
+  # shadcn Spinner takes React.ComponentProps<"svg"> only; no declared props.
+  Spinner: {}
+rubyui_only:
+  Spinner: [label]
+fixture_shadcn: [button, badge]

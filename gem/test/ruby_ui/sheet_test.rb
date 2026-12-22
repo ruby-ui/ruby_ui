@@ -141,6 +141,20 @@ class RubyUI::SheetTest < ComponentTest
   end
 
   # shadcn's Root renders no element; display: contents keeps the wrapper out of layout.
+  def test_close_wraps_its_content_with_the_dismiss_action
+    output = phlex { RubyUI.SheetClose { "Cancel" } }
+
+    assert_match(/<div [^>]*data-slot="sheet-close"[^>]*>Cancel<\/div>/, output)
+    assert_includes output, %(data-action="click-&gt;ruby-ui--sheet#dismiss")
+    assert_match(/class="contents"/, output)
+  end
+
+  def test_close_keeps_user_supplied_actions
+    output = phlex { RubyUI.SheetClose(data: {action: "click->form#reset"}) { "Cancel" } }
+
+    assert_includes output, %(data-action="click-&gt;ruby-ui--sheet#dismiss click-&gt;form#reset")
+  end
+
   def test_root_wrapper_is_display_contents
     output = phlex { RubyUI.Sheet { "content" } }
 
