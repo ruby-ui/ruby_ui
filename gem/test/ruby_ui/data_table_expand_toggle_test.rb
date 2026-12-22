@@ -9,7 +9,7 @@ class RubyUI::DataTableExpandToggleTest < ComponentTest
     assert_match(/aria-expanded="false"/, output)
     assert_match(/aria-controls="emp-1-detail"/, output)
     assert_match(/aria-label="Toggle row details"/, output)
-    assert_match(/data-action="[^"]*click->ruby-ui--data-table#toggleRowDetail/, output)
+    assert_match(/data-action="[^"]*click-&gt;ruby-ui--data-table#toggleRowDetail/, output)
     refute_match(/data-controller="ruby-ui--data-table-row-expand"/, output)
   end
 

@@ -11,15 +11,15 @@ module Components
             TabsList(class: "w-full grid grid-cols-2") do
               TabsTrigger(value: "overview") do
                 book_icon
-                span(class: "ml-2") { "Overview" }
+                span { "Overview" }
               end
               TabsTrigger(value: "repositories") do
                 repo_icon
-                span(class: "ml-2") { "Repositories" }
+                span { "Repositories" }
               end
             end
             TabsContent(value: "overview") do
-              RubyUI::Card(class: "p-6 space-y-4 shadow-none") do
+              RubyUI::Card(class: "p-6 gap-4 shadow-none") do
                 Avatar do
                   AvatarImage(src: "https://avatars.githubusercontent.com/u/246692?v=4", alt: "joeldrapper")
                   AvatarFallback { "JD" }
