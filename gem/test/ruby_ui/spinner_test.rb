@@ -38,6 +38,16 @@ class RubyUI::SpinnerTest < ComponentTest
     refute_match(/Loading/, output)
   end
 
+  def test_caller_aria_label_and_role_replace_the_defaults
+    [{aria: {label: "Saving"}}, {aria_label: "Saving"}].each do |attrs|
+      output = phlex { RubyUI::Spinner(role: "img", **attrs) }
+
+      assert_match(/aria-label="Saving"/, output)
+      assert_match(/role="img"/, output)
+      refute_match(/Loading|status/, output)
+    end
+  end
+
   def test_render_decorative_when_label_is_nil
     output = phlex do
       RubyUI::Spinner(label: nil)

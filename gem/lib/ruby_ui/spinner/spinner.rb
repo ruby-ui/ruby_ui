@@ -21,6 +21,8 @@ module RubyUI
 
     def initialize(label: "Loading", **attrs)
       @label = label
+      @own_label = attrs.key?(:aria_label) || attrs[:aria]&.key?(:label)
+      @own_role = attrs.key?(:role)
       super(**attrs)
     end
 
@@ -43,7 +45,11 @@ module RubyUI
     def announcement_attrs
       return {aria: {hidden: "true"}} if @label.to_s.strip.empty?
 
-      {role: "status", aria: {label: @label}}
+      # mix would join the caller's values to these ("Loading Saving").
+      defaults = {}
+      defaults[:role] = "status" unless @own_role
+      defaults[:aria] = {label: @label} unless @own_label
+      defaults
     end
   end
 end
