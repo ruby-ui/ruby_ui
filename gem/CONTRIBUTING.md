@@ -21,6 +21,8 @@ We recommend using the provided devcontainer to set up your development environm
 5. Run the linter to ensure consistent code formatting: `bundle exec rake standard`
 6. Submit a Pull Request to the main repository
 
+Change one component per PR and run the shadcn audit before opening it. The steps are in the [root contributing guide](../CONTRIBUTING.md#workflow).
+
 ## Focus Areas
 
 We prioritize:

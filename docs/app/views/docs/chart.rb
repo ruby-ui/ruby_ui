@@ -10,12 +10,20 @@ class Views::Docs::Chart < Views::Base
       Text do
         plain "RubyUI uses "
         InlineLink(href: "https://www.chartjs.org/") { "Chart.js" }
-        plain " to render charts. Chart.js is a free open-source JavaScript library for data visualization, which supports 8 chart types: bar, line, area, pie, bubble, radar, polar, and scatter. If you're unfamiliar with Chart.js. We recommend the "
+        plain " to render charts. Chart.js supports bar, line, doughnut, pie, bubble, radar, polar area, and scatter charts. If you're unfamiliar with Chart.js, we recommend the "
         InlineLink(href: "https://www.chartjs.org/docs/latest/getting-started/") { "Getting Started guide" }
         plain ". "
       end
 
       Heading(level: 2) { "Usage" }
+
+      Text do
+        plain "Dataset colors cycle through the "
+        InlineCode { "--chart-1" }
+        plain " to "
+        InlineCode { "--chart-5" }
+        plain " theme variables, repeating after five datasets. Pie, doughnut and polar area charts use the same cycle for slices instead. Colors set on a dataset take precedence."
+      end
 
       render Docs::VisualCodeExample.new(title: "Bar Chart", context: self) do
         <<~RUBY
@@ -35,6 +43,23 @@ class Views::Docs::Chart < Views::Base
                   beginAtZero: true
                 }
               },
+            },
+          }
+
+          Chart(options: options)
+        RUBY
+      end
+
+      render Docs::VisualCodeExample.new(title: "Multiple datasets", context: self) do
+        <<~RUBY
+          options = {
+            type: 'bar',
+            data: {
+              labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+              datasets: [
+                { label: 'Desktop', data: [186, 305, 237, 73, 209, 214] },
+                { label: 'Mobile', data: [80, 200, 120, 190, 130, 140] }
+              ]
             },
           }
 

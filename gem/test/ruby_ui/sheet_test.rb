@@ -10,25 +10,26 @@ class RubyUI::SheetTest < ComponentTest
           RubyUI.Button(variant: :outline) { "Open Sheet" }
         end
 
-        RubyUI.SheetContent(class: "sm:max-w-sm") do
+        RubyUI.SheetContent do
           RubyUI.SheetHeader do
             RubyUI.SheetTitle { "Edit profile" }
             RubyUI.SheetDescription { "Make changes to your profile here. Click save when you're done." }
           end
           RubyUI.SheetMiddle do
             RubyUI.Input(placeholder: "Joel Drapper") { "Joel Drapper" }
-            RubyUI.Input(placeholder: "joel@drapper.me")
-
-            RubyUI.SheetFooter do
-              RubyUI.SheetClose { RubyUI.Button(variant: :outline) { "Cancel" } }
-              RubyUI.Button(type: "submit") { "Save" }
-            end
+          end
+          RubyUI.SheetFooter do
+            RubyUI.Button(variant: :outline, data: {action: "click->ruby-ui--sheet#dismiss"}) { "Cancel" }
+            RubyUI.Button(type: "submit") { "Save" }
           end
         end
       end
     end
 
     assert_match(/Open Sheet/, output)
+    %w[sheet sheet-trigger sheet-content sheet-header sheet-footer sheet-title sheet-description sheet-close].each do |slot|
+      assert_includes output, %(data-slot="#{slot}"), "missing data-slot=#{slot}"
+    end
   end
 
   def test_render_closed_by_default
@@ -43,163 +44,150 @@ class RubyUI::SheetTest < ComponentTest
     assert_match(/data-ruby-ui--sheet-open-value="true"/, output)
   end
 
-  def test_trigger_has_open_action
-    assert_match(/data-action="click->ruby-ui--sheet#open"/, render_sheet)
+  # A native <dialog> rendered in place: no <template> clone into <body>.
+  def test_content_is_a_native_dialog_in_place
+    output = phlex do
+      RubyUI.Sheet do
+        RubyUI.SheetContent { "sheet body" }
+      end
+    end
+
+    assert_match(/<dialog[^>]*data-ruby-ui--sheet-target="content"/, output)
+    refute_includes output, "<template"
+    assert_includes output, "not-open:hidden"
   end
 
-  # Regression test: content must be a native <dialog>, not a <template> cloned onto <body>
-  def test_content_renders_native_dialog
-    output = render_sheet
+  def test_trigger_is_a_controller_target
+    output = phlex { RubyUI.SheetTrigger { "Open" } }
 
-    assert_match(/<dialog\b/, output, "SheetContent must render a native <dialog>")
-    refute_match(/<template[\s>]/, output, "SheetContent must not use a <template> element")
+    assert_includes output, %(data-ruby-ui--sheet-target="trigger")
+    assert_includes output, %(data-action="click-&gt;ruby-ui--sheet#open")
   end
 
-  def test_content_is_the_sheet_target_and_carries_the_content_controller
-    tag = dialog_tag(render_sheet)
+  def test_title_is_an_h2_target
+    output = phlex { RubyUI.SheetTitle { "Edit profile" } }
 
-    assert_match(/\sdata-controller="ruby-ui--sheet-content"/, tag)
-    assert_match(/\sdata-ruby-ui--sheet-target="dialog"/, tag)
+    assert_match(/<h2[^>]*data-ruby-ui--sheet-target="title"/, output)
+    assert_includes output, "font-heading font-medium text-foreground"
   end
 
-  def test_content_closes_on_backdrop_click
-    assert_match(/\sdata-action="click->ruby-ui--sheet-content#backdropClick"/, dialog_tag(render_sheet))
+  def test_description_is_a_target
+    output = phlex { RubyUI.SheetDescription { "Details" } }
+
+    assert_includes output, %(data-ruby-ui--sheet-target="description")
   end
 
-  def test_content_keeps_user_supplied_actions
-    tag = dialog_tag(render_content(data: {action: "keydown->form#guard"}))
+  def test_side_defaults_to_right
+    output = phlex { RubyUI.SheetContent { "body" } }
 
-    assert_match(/data-action="click->ruby-ui--sheet-content#backdropClick keydown->form#guard"/, tag)
+    assert_includes output, %(data-side="right")
+    assert_includes output, "w-3/4"
+    assert_includes output, "sm:max-w-sm"
+    assert_includes output, "border-l"
   end
 
-  # The controller owns data-state; the closed markup must not start in one
-  def test_content_renders_without_data_state
-    refute_match(/\sdata-state=/, dialog_tag(render_sheet))
+  def test_each_side_sets_data_side_and_its_edge
+    {top: "border-b", right: "border-l", bottom: "border-t", left: "border-r"}.each do |side, border|
+      output = phlex { RubyUI.SheetContent(side: side) { "body" } }
+
+      assert_includes output, %(data-side="#{side}")
+      assert_includes output, border
+      assert_includes output, "slide-in-from-#{side}-10"
+    end
   end
 
-  # A caller's bare `flex` would override the UA `dialog:not([open]) { display: none }`.
-  def test_content_stays_hidden_when_closed
-    assert_dialog_classes("not-open:hidden", "flex", class: "flex flex-col")
+  def test_unknown_side_falls_back_to_right
+    output = phlex { RubyUI.SheetContent(side: :middle) { "body" } }
+
+    assert_includes output, %(data-side="right")
   end
 
-  def test_content_resets_the_ua_dialog_box
-    assert_dialog_classes("m-0", "max-w-full", "max-h-full", "text-foreground")
+  # Side classes are plain utilities, so a caller's width wins through tailwind_merge.
+  def test_caller_width_replaces_the_default
+    output = phlex { RubyUI.SheetContent(class: "w-[300px]") { "body" } }
+
+    assert_includes output, "w-[300px]"
+    refute_includes output, "w-3/4"
   end
 
-  def test_content_has_enter_and_exit_animations
-    assert_dialog_classes(
-      "data-[state=open]:animate-in",
-      "data-[state=open]:duration-500",
-      "data-[state=closed]:animate-out",
-      "data-[state=closed]:duration-300",
-      "data-[state=closed]:fill-mode-forwards"
-    )
+  def test_close_button_is_shown_by_default
+    output = phlex { RubyUI.SheetContent { "body" } }
+
+    assert_includes output, %(data-slot="sheet-close")
+    assert_includes output, "click-&gt;ruby-ui--sheet#dismiss"
+    assert_includes output, %(<span class="sr-only">Close</span>)
   end
 
-  # ::backdrop does not inherit the panel's --tw-duration, so it carries its own exit timing to fade in step.
-  def test_content_animates_and_styles_backdrop
-    assert_dialog_classes(
-      "backdrop:bg-background/80",
-      "backdrop:backdrop-blur-sm",
-      "data-[state=open]:backdrop:animate-in",
-      "data-[state=open]:backdrop:fade-in-0",
-      "data-[state=closed]:backdrop:animate-out",
-      "data-[state=closed]:backdrop:fade-out-0",
-      "data-[state=closed]:backdrop:duration-300",
-      "data-[state=closed]:backdrop:fill-mode-forwards"
-    )
+  def test_close_button_can_be_hidden
+    output = phlex { RubyUI.SheetContent(show_close_button: false) { "body" } }
+
+    refute_includes output, %(data-slot="sheet-close")
   end
 
-  # The UA sheet pins a modal <dialog> to every edge (inset: 0); each side must release the opposite one.
-  def test_each_side_pins_one_edge
-    {
-      right: %w[inset-y-0 right-0 left-auto h-full w-3/4 data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right],
-      left: %w[inset-y-0 left-0 right-auto h-full w-3/4 data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left],
-      top: %w[inset-x-0 top-0 bottom-auto w-full h-auto data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top],
-      bottom: %w[inset-x-0 bottom-0 top-auto w-full h-auto data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom]
-    }.each { |side, expected| assert_dialog_classes(*expected, side: side) }
+  # Old markup calls ruby-ui--sheet-content#close; the shim controller on the
+  # <dialog> is an ancestor of that button, so Stimulus still routes the action.
+  def test_legacy_close_action_sits_inside_the_shim_controller
+    output = phlex do
+      RubyUI.Sheet do
+        RubyUI.SheetContent do
+          RubyUI.SheetFooter do
+            RubyUI.Button(variant: :outline, data: {action: "click->ruby-ui--sheet-content#close"}) { "Cancel" }
+          end
+        end
+      end
+    end
+
+    assert_match(/<div[^>]*data-controller="ruby-ui--sheet"[^>]*>.*<dialog[^>]*data-controller="ruby-ui--sheet-content"[^>]*>.*data-action="click-&gt;ruby-ui--sheet-content#close"/m, output)
   end
 
-  def test_close_wraps_its_content_with_the_close_action
-    output = phlex { RubyUI.SheetClose { RubyUI.Button { "Cancel" } } }
+  # shadcn's Root renders no element; display: contents keeps the wrapper out of layout.
+  def test_close_wraps_its_content_with_the_dismiss_action
+    output = phlex { RubyUI.SheetClose { "Cancel" } }
 
-    assert_match(/<div data-action="click->ruby-ui--sheet-content#close"><button/, output)
+    assert_match(/<div [^>]*data-slot="sheet-close"[^>]*>Cancel<\/div>/, output)
+    assert_includes output, %(data-action="click-&gt;ruby-ui--sheet#dismiss")
+    assert_match(/class="contents"/, output)
   end
 
   def test_close_keeps_user_supplied_actions
     output = phlex { RubyUI.SheetClose(data: {action: "click->form#reset"}) { "Cancel" } }
 
-    assert_match(/data-action="click->ruby-ui--sheet-content#close click->form#reset"/, output)
+    assert_includes output, %(data-action="click-&gt;ruby-ui--sheet#dismiss click-&gt;form#reset")
   end
 
-  def test_close_button_is_rendered_by_default_and_closes
-    button = render_sheet[/<button\b[^>]*\sdata-action="click->ruby-ui--sheet-content#close"[^>]*>/].to_s
+  def test_root_wrapper_is_display_contents
+    output = phlex { RubyUI.Sheet { "content" } }
 
-    refute_empty button, "SheetContent must render the corner close button"
-    assert_match(/\stype="button"/, button, "the corner button must not submit a form wrapped around the content")
+    assert_match(/<div[^>]*class="contents"/, output)
   end
 
-  def test_close_button_can_be_hidden
-    output = render_content(show_close_button: false)
+  # The controller closes the <dialog> when the animation ends; without a forwards fill mode that frame flashes.
+  def test_panel_and_backdrop_hold_the_last_frame_of_the_exit_animation
+    output = phlex { RubyUI.SheetContent { "sheet body" } }
 
-    refute_match(/<button/, output, "show_close_button: false must not render the corner button")
-    assert_match(/Content/, output)
+    assert_includes output, "data-[state=closed]:fill-mode-forwards"
+    assert_includes output, "data-[state=closed]:backdrop:fill-mode-forwards"
   end
 
-  # Lets a caller target one side from the outside, e.g. class: "data-[side=bottom]:max-h-[50vh]"
-  def test_content_exposes_its_side
-    %i[top right bottom left].each do |side|
-      assert_match(/\sdata-side="#{side}"/, dialog_tag(render_content(side: side)))
-    end
+  # Top-layer content still inherits CSS from its DOM parent, e.g. a TableCell (#687).
+  def test_sheet_content_resets_inherited_text_align_and_white_space
+    classes = root_class_list(phlex { RubyUI.SheetContent { "Body" } })
+
+    assert_includes classes, "text-start"
+    assert_includes classes, "whitespace-normal"
   end
 
-  def test_left_and_right_have_a_default_width
-    %i[left right].each do |side|
-      classes = dialog_classes(side: side)
+  def test_sheet_content_lets_the_caller_override_text_align
+    classes = root_class_list(phlex { RubyUI.SheetContent(class: "text-right") { "Body" } })
 
-      assert_includes classes, "w-3/4", "side: #{side}"
-      assert_includes classes, "sm:max-w-sm", "side: #{side}"
-    end
-  end
-
-  def test_a_caller_can_override_the_default_width
-    classes = dialog_classes(class: "w-[300px] sm:max-w-lg")
-
-    refute_includes classes, "w-3/4"
-    refute_includes classes, "sm:max-w-sm"
-    assert_includes classes, "w-[300px]"
-    assert_includes classes, "sm:max-w-lg"
+    assert_includes classes, "text-right"
+    refute_includes classes, "text-start"
   end
 
   private
 
-  def render_sheet
-    phlex do
-      RubyUI.Sheet do
-        RubyUI.SheetTrigger do
-          RubyUI.Button { "Open" }
-        end
-        RubyUI.SheetContent { "Content" }
-      end
-    end
-  end
-
-  # `->` inside a data-action value carries a ">", so the open tag cannot be scanned with [^>]*.
-  def dialog_tag(output)
-    output[/<dialog\b(?:->|[^>])*>/m].to_s
-  end
-
-  def render_content(**attrs)
-    phlex { RubyUI.SheetContent(**attrs) { "Content" } }
-  end
-
-  def dialog_classes(**attrs)
-    dialog_tag(render_content(**attrs))[/\sclass="([^"]*)"/, 1].to_s.split
-  end
-
-  def assert_dialog_classes(*expected, **attrs)
-    classes = dialog_classes(**attrs)
-
-    expected.each { |class_name| assert_includes classes, class_name, "SheetContent(#{attrs})" }
+  # Classes of the first rendered element, skipping a wrapping <template>.
+  def root_class_list(html)
+    html.scan(/<(\w+)[^>]*\sclass="([^"]*)"/).find { |tag, _| tag != "template" }[1].split
   end
 end

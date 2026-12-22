@@ -52,6 +52,37 @@ class Views::Docs::HoverCard < Views::Base
         RUBY
       end
 
+      render Docs::VisualCodeExample.new(title: "Side and delay", description: "side: and align: place the card around the trigger. side_offset: is the gap between them, and align_offset: shifts the card along the trigger's edge. delay: is how long the pointer rests on the trigger before the card opens, and close_delay: how long after it leaves before the card closes, in milliseconds (600 and 300 by default).", context: self) do
+        <<~RUBY
+          HoverCard do
+            HoverCardTrigger(delay: 100, close_delay: 100) do
+              Button(variant: :outline) { "Top" }
+            end
+            HoverCardContent(side: :top, align: :start) do
+              div(class: "flex flex-col gap-2") do
+                h4(class: "font-medium") { "Hover Card" }
+                p { "This hover card appears on the top side of the trigger." }
+              end
+            end
+          end
+        RUBY
+      end
+
+      render Docs::VisualCodeExample.new(title: "Inside a clipping container", description: "The card opens in the top layer, so a container that hides its overflow (a scroll area, a table cell, a truncating container) doesn't clip it.", context: self) do
+        <<~RUBY
+          div(class: "relative h-24 w-64 overflow-hidden rounded-md border p-4") do
+            HoverCard do
+              HoverCardTrigger do
+                Button(variant: :link) { "@joeldrapper" }
+              end
+              HoverCardContent do
+                p { "Not clipped by the container above." }
+              end
+            end
+          end
+        RUBY
+      end
+
       render Components::ComponentSetup::Tabs.new(component_name: component)
 
       render Docs::ComponentsTable.new(component_files(component))
