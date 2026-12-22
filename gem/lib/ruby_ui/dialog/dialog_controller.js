@@ -50,12 +50,13 @@ export default class extends Controller {
     this.animateClose()
   }
 
-  // Only release a lock this dialog took, and keep it while another modal is open.
+  // Only release a lock this dialog took, and keep it while another RubyUI modal is
+  // open (they set data-state; an app's own modal would never lift the lock).
   releaseScroll() {
     if (!this.scrollLocked) return
 
     this.scrollLocked = false
-    if (!document.querySelector("dialog:modal")) document.body.classList.remove("overflow-hidden")
+    if (!document.querySelector("dialog:modal[data-state]")) document.body.classList.remove("overflow-hidden")
   }
 
   // Plays the exit animation on the panel and its ::backdrop, then closes.
@@ -168,6 +169,9 @@ export default class extends Controller {
   }
 
   handleClose = (e) => {
+    // `close` fires late: the dialog may already be open again.
+    if (e.currentTarget.open) return
+
     this.closeToken = null
     delete e.currentTarget.dataset.state
     this.releaseScroll()
