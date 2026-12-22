@@ -18,7 +18,7 @@ import { computePosition, autoUpdate, offset, flip, shift, arrow } from "@floati
 // asks (Base UI leaves both out).
 const SIDES = ["top", "right", "bottom", "left", "inline-start", "inline-end"];
 const ALIGNS = ["start", "center", "end"];
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]';
 // The pointer needs a moment to cross the gap between trigger and content.
 const HOVER_GRACE = 100;
 
@@ -156,8 +156,20 @@ export default class extends Controller {
   // --- aria-describedby ---------------------------------------------------------
 
   // The element inside the trigger that receives focus (the Button), else the wrapper.
+  // Skips what the keyboard never reaches, such as the hidden radio inside a
+  // ComboboxItem: the tooltip would sit against a 1px box at its edge. A copy
+  // hidden with display: none loses to one that is laid out; inside a closed
+  // menu nothing is yet, so the first reachable one stays.
   controlFor(trigger) {
-    return trigger.matches(FOCUSABLE) ? trigger : trigger.querySelector(FOCUSABLE) || trigger;
+    const hiddenInTrigger = (element) => {
+      const hidden = element.closest('[aria-hidden="true"]');
+      return Boolean(hidden && trigger.contains(hidden));
+    };
+    const reachable = (element) =>
+      element.matches(FOCUSABLE) && element.tabIndex >= 0 && element.type !== "hidden" && !hiddenInTrigger(element);
+    if (reachable(trigger)) return trigger;
+    const candidates = [...trigger.querySelectorAll(FOCUSABLE)].filter(reachable);
+    return candidates.find((element) => element.getClientRects().length > 0) || candidates[0] || trigger;
   }
 
   // Adds the content's id to the control's aria-describedby, keeping a
