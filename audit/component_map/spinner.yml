@@ -1,4 +1,5 @@
 shadcn: spinner
+shadcn_sha: b37b8de86abf8da35698ac8a0249118959330ed6
 kind: static
 docs_view: spinner
 parts:
