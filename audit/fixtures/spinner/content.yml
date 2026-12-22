@@ -1,0 +1,4 @@
+# shadcn's spinner-example (Base UI): Basic, In Buttons and In Badges groups.
+# Static kind: only the closed state is collected; data-audit-trigger sits on the wrapper only because every fixture needs one.
+button: Submit
+badge: Syncing
