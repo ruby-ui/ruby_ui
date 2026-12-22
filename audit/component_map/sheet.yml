@@ -10,6 +10,7 @@ parts:
   SheetFooter: sheet-footer
   SheetTitle: sheet-title
   SheetDescription: sheet-description
+  SheetClose: sheet-close
   SheetMiddle: null
 selectors:
   Sheet: null
@@ -19,6 +20,7 @@ selectors:
   SheetFooter: '[data-slot="sheet-footer"]'
   SheetTitle: '[data-slot="sheet-title"]'
   SheetDescription: '[data-slot="sheet-description"]'
+  SheetClose: '[data-slot="sheet-close"] > button, button[data-slot="sheet-close"]'
 props:
   Sheet: {open: open}
   SheetContent: {side: side, showCloseButton: show_close_button}

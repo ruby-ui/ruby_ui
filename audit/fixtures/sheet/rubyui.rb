@@ -19,7 +19,7 @@ module ShadcnAuditFixtures
             p { "Your name and email are shown on your public profile." }
           end
           SheetFooter do
-            Button(variant: :outline, data: {action: "click->ruby-ui--sheet#dismiss"}) { "Cancel" }
+            SheetClose { Button(variant: :outline) { "Cancel" } }
             Button(type: "submit") { "Save changes" }
           end
         end

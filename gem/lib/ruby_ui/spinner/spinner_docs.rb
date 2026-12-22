@@ -134,9 +134,9 @@ class Views::Docs::Spinner < Views::Base
 
       Text do
         plain "A standalone spinner announces itself with "
-        InlineCode { 'role="status"' }
+        InlineCode { "role=\"status\"" }
         plain " and "
-        InlineCode { 'aria-label="Loading"' }
+        InlineCode { "aria-label=\"Loading\"" }
         plain ". Pass "
         InlineCode { "label:" }
         plain " to describe the specific operation."
@@ -146,9 +146,9 @@ class Views::Docs::Spinner < Views::Base
         plain "Inside a button, badge or any other labelled control, pass "
         InlineCode { "label: nil" }
         plain " to render the spinner as decoration ("
-        InlineCode { 'aria-hidden="true"' }
+        InlineCode { "aria-hidden=\"true\"" }
         plain ") and let the control announce the state with "
-        InlineCode { 'aria-busy="true"' }
+        InlineCode { "aria-busy=\"true\"" }
         plain ". A labelled spinner would otherwise be read out as part of the control's own name."
       end
 

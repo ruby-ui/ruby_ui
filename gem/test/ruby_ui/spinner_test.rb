@@ -34,6 +34,7 @@ class RubyUI::SpinnerTest < ComponentTest
       RubyUI::Spinner(label: "Saving")
     end
 
+    assert_match(/role="status"/, output)
     assert_match(/aria-label="Saving"/, output)
     refute_match(/Loading/, output)
   end
