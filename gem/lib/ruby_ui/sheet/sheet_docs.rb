@@ -32,7 +32,9 @@ class Views::Docs::Sheet < Views::Base
               end
               SheetFooter do
                 Button { "Save changes" }
-                Button(variant: :outline, data: { action: 'click->ruby-ui--sheet#dismiss' }) { "Close" }
+                SheetClose do
+                  Button(variant: :outline) { "Close" }
+                end
               end
             end
           end
@@ -57,7 +59,9 @@ class Views::Docs::Sheet < Views::Base
                   end
                   SheetFooter do
                     Button { "Save changes" }
-                    Button(variant: :outline, data: { action: 'click->ruby-ui--sheet#dismiss' }) { "Cancel" }
+                    SheetClose do
+                      Button(variant: :outline) { "Cancel" }
+                    end
                   end
                 end
               end
@@ -76,6 +80,11 @@ class Views::Docs::Sheet < Views::Base
               SheetHeader do
                 SheetTitle { "No close button" }
                 SheetDescription { "This sheet doesn't have a close button in the top-right corner. Press Esc or click outside to close it." }
+              end
+              SheetFooter do
+                SheetClose do
+                  Button(variant: :outline) { "Close" }
+                end
               end
             end
           end

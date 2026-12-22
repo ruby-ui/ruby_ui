@@ -28,3 +28,9 @@
   shadcn: "Root renders no element"
   reason: "Stimulus needs an element that scopes the trigger and the dialog; display: contents keeps it out of layout. Same as AlertDialog."
   since: "2026-11-04"
+- component: sheet
+  dimension: HTML
+  rubyui: "SheetClose <div class=\"contents\"> wrapping its child, which carries the click action"
+  shadcn: "close is the <button> itself (render prop)"
+  reason: "Same as SheetTrigger: Phlex has no render prop; display: contents keeps the wrapper out of layout, so the button sizes as a direct child of the footer."
+  since: "2026-12-22"
