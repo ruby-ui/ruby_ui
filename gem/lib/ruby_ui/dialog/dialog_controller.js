@@ -13,49 +13,90 @@ export default class extends Controller {
     },
   }
 
-  connect() {
-    this.closing = false
-    this.dialogTarget.addEventListener("close", this.handleClose)
-    this.dialogTarget.addEventListener("cancel", this.handleCancel)
-    this.dialogTarget.addEventListener("keydown", this.handleKeydown)
+  // Target callbacks (they run before connect) also cover Turbo replacing only
+  // the <dialog> while the Dialog root stays.
+  dialogTargetConnected(dialog) {
+    // A Turbo cache snapshot keeps `open` but not modality; don't restore it half-open.
+    if (dialog.open && !dialog.matches(":modal")) dialog.close()
+    dialog.addEventListener("close", this.handleClose)
+    dialog.addEventListener("cancel", this.handleCancel)
+    dialog.addEventListener("keydown", this.handleKeydown)
     this.wireAria()
+  }
+
+  dialogTargetDisconnected(dialog) {
+    dialog.removeEventListener("close", this.handleClose)
+    dialog.removeEventListener("cancel", this.handleCancel)
+    dialog.removeEventListener("keydown", this.handleKeydown)
+    this.closeToken = null
+    // Drop aria-expanded/aria-controls pointing at the dialog that just left.
+    this.setTriggersExpanded(false)
+    this.releaseScroll()
+  }
+
+  connect() {
+    this.closeToken = null
+    document.addEventListener("turbo:before-cache", this.handleBeforeCache)
     if (this.openValue) {
       this.open()
     }
   }
 
   disconnect() {
-    this.closing = false
-    this.dialogTarget.removeEventListener("close", this.handleClose)
-    this.dialogTarget.removeEventListener("cancel", this.handleCancel)
-    this.dialogTarget.removeEventListener("keydown", this.handleKeydown)
-    document.body.classList.remove("overflow-hidden")
+    document.removeEventListener("turbo:before-cache", this.handleBeforeCache)
+    this.closeToken = null
+    this.releaseScroll()
   }
 
   open(e) {
     e?.preventDefault()
-    // Reopening during the exit animation must not be closed by the stale animation promise.
-    this.closing = false
+    if (!this.hasDialogTarget) return
+
+    // Reopening during the exit animation invalidates the pending close.
+    this.closeToken = null
     this.dialogTarget.dataset.state = "open"
-    this.dialogTarget.showModal()
+    if (!this.dialogTarget.open) this.dialogTarget.showModal()
+    this.scrollLocked = true
     document.body.classList.add("overflow-hidden")
     this.setTriggersExpanded(true)
+  }
+
+  // Turbo snapshots the page right after this event and `close` fires later,
+  // so clean up synchronously: the cache never keeps an open dialog or a locked body.
+  handleBeforeCache = () => {
+    if (!this.hasDialogTarget || !this.dialogTarget.open) return
+
+    this.closeToken = null
+    this.dialogTarget.close()
+    delete this.dialogTarget.dataset.state
+    this.releaseScroll()
+    this.setTriggersExpanded(false)
   }
 
   dismiss() {
     this.animateClose()
   }
 
+  // Only release a lock this dialog took, and keep it while another RubyUI modal is
+  // open (they set data-state; an app's own modal would never lift the lock).
+  releaseScroll() {
+    if (!this.scrollLocked) return
+
+    this.scrollLocked = false
+    if (!document.querySelector("dialog:modal[data-state]")) document.body.classList.remove("overflow-hidden")
+  }
+
   // Plays the exit animation on the panel and its ::backdrop, then closes.
   async animateClose() {
-    if (this.closing || !this.dialogTarget.open) return
+    if (this.closeToken || !this.hasDialogTarget || !this.dialogTarget.open) return
 
-    this.closing = true
-    this.dialogTarget.dataset.state = "closed"
+    // Each close gets its own token: a reopen, a later close or a native close
+    // replaces it, so a stale animation promise never closes a newer open.
+    const token = (this.closeToken = Symbol("close"))
+    const dialog = this.dialogTarget
+    dialog.dataset.state = "closed"
     await Promise.allSettled(this.ownAnimations().map((animation) => animation.finished))
-    // handleClose/disconnect reset `closing`: the dialog already closed (e.g. a forced
-    // second Esc) and may have been reopened since, so don't close it again.
-    if (this.closing) this.dialogTarget.close()
+    if (this.closeToken === token) dialog.close()
   }
 
   // Only the dialog's own animations (panel + ::backdrop), never its descendants'.
@@ -154,10 +195,13 @@ export default class extends Controller {
     return el.getClientRects().length > 0
   }
 
-  handleClose = () => {
-    this.closing = false
-    delete this.dialogTarget.dataset.state
-    document.body.classList.remove("overflow-hidden")
+  handleClose = (e) => {
+    // `close` fires late: the dialog may already be open again.
+    if (e.currentTarget.open) return
+
+    this.closeToken = null
+    delete e.currentTarget.dataset.state
+    this.releaseScroll()
     this.setTriggersExpanded(false)
   }
 
