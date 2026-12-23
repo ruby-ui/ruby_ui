@@ -81,6 +81,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://rubyui.com/docs/attachment</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://rubyui.com/docs/avatar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -282,6 +287,11 @@
   </url>
   <url>
     <loc>https://rubyui.com/docs/skeleton</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://rubyui.com/docs/spinner</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

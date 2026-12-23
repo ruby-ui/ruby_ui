@@ -25,12 +25,13 @@ Use the core docs first for installation, theming, dark mode, and customization 
 - [Alert](https://rubyui.com/docs/alert): Callout component for drawing attention to contextual information.
 - [Alert Dialog](https://rubyui.com/docs/alert_dialog): Modal dialog for interruptive content that expects a response.
 - [Aspect Ratio](https://rubyui.com/docs/aspect_ratio): Container for displaying content within a desired ratio.
+- [Attachment](https://rubyui.com/docs/attachment): File or image attachment with upload states, actions, triggers, and a scrollable group.
 - [Avatar](https://rubyui.com/docs/avatar): Image and fallback primitives for representing a user.
 - [Badge](https://rubyui.com/docs/badge): Small status or label element.
 - [Breadcrumb](https://rubyui.com/docs/breadcrumb): Navigation trail showing the current location in a hierarchy.
 - [Bubble](https://rubyui.com/docs/bubble): Chat bubble surface with variants, alignment, grouping, and reactions.
 - [Button](https://rubyui.com/docs/button): Button component and button-like variants.
-- [Calendar](https://rubyui.com/docs/calendar): Date field component for entering and editing dates.
+- [Calendar](https://rubyui.com/docs/calendar): A calendar that lets users pick a date, with keyboard navigation.
 - [Card](https://rubyui.com/docs/card): Content container with header, content, and footer primitives.
 - [Carousel](https://rubyui.com/docs/carousel): Embla-powered carousel with motion and swipe interactions.
 - [Checkbox](https://rubyui.com/docs/checkbox): Control for toggling between checked and unchecked states.
@@ -44,7 +45,7 @@ Use the core docs first for installation, theming, dark mode, and customization 
 - [Data Table](https://rubyui.com/docs/data_table): Data table primitives for search, sorting, pagination, visibility, and bulk actions.
 - [Date Picker](https://rubyui.com/docs/date_picker): Date picker component with input.
 - [Dialog](https://rubyui.com/docs/dialog): Modal window that renders background content inert.
-- [Drawer](https://rubyui.com/docs/drawer): Bottom sheet with a swipe handle, drag, snap points and swipe-to-dismiss.
+- [Drawer](https://rubyui.com/docs/drawer): Panel that slides in from any edge and can be swiped away, with snap points and nesting.
 - [Dropdown Menu](https://rubyui.com/docs/dropdown_menu): Button-triggered menu for actions or functions.
 - [Empty](https://rubyui.com/docs/empty): Empty state for when there is no data or content.
 - [Form](https://rubyui.com/docs/form): Form fields with built-in client-side validations.
@@ -66,6 +67,7 @@ Use the core docs first for installation, theming, dark mode, and customization 
 - [Shortcut Key](https://rubyui.com/docs/shortcut_key): Keyboard shortcut display component.
 - [Sidebar](https://rubyui.com/docs/sidebar): Composable, themeable sidebar component.
 - [Skeleton](https://rubyui.com/docs/skeleton): Placeholder for loading states.
+- [Spinner](https://rubyui.com/docs/spinner): Animated indicator for loading states.
 - [Switch](https://rubyui.com/docs/switch): Toggle control for binary settings.
 - [Table](https://rubyui.com/docs/table): Responsive table component.
 - [Tabs](https://rubyui.com/docs/tabs): Layered tab panels displayed one at a time.

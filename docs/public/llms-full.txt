@@ -103,6 +103,11 @@ This file expands the curated /llms.txt map into a compact reference that can be
 - URL: https://rubyui.com/docs/aspect_ratio
 - Summary: Container for displaying content within a desired ratio.
 
+### Attachment
+
+- URL: https://rubyui.com/docs/attachment
+- Summary: File or image attachment with upload states, actions, triggers, and a scrollable group.
+
 ### Avatar
 
 - URL: https://rubyui.com/docs/avatar
@@ -131,7 +136,7 @@ This file expands the curated /llms.txt map into a compact reference that can be
 ### Calendar
 
 - URL: https://rubyui.com/docs/calendar
-- Summary: Date field component for entering and editing dates.
+- Summary: A calendar that lets users pick a date, with keyboard navigation.
 
 ### Card
 
@@ -201,7 +206,7 @@ This file expands the curated /llms.txt map into a compact reference that can be
 ### Drawer
 
 - URL: https://rubyui.com/docs/drawer
-- Summary: Bottom sheet with a swipe handle, drag, snap points and swipe-to-dismiss.
+- Summary: Panel that slides in from any edge and can be swiped away, with snap points and nesting.
 
 ### Dropdown Menu
 
@@ -307,6 +312,11 @@ This file expands the curated /llms.txt map into a compact reference that can be
 
 - URL: https://rubyui.com/docs/skeleton
 - Summary: Placeholder for loading states.
+
+### Spinner
+
+- URL: https://rubyui.com/docs/spinner
+- Summary: Animated indicator for loading states.
 
 ### Switch
 

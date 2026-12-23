@@ -1,0 +1,49 @@
+{
+  "name": "Spinner",
+  "description": "An indicator that can be used to show a loading state.",
+  "files": [
+    {
+      "path": "spinner.rb",
+      "content": "# frozen_string_literal: true\n\nmodule RubyUI\n  # A loading indicator, styled after shadcn's Spinner (Base UI + vega).\n  #\n  # label: nil hides it from assistive technology, for a spinner inside a control\n  # that already announces the state.\n  class Spinner < Base\n    # lucide loader-circle\n    ICON_PATH = \"M21 12a9 9 0 1 1-6.219-8.56\"\n\n    ICON_ATTRS = {\n      xmlns: \"http://www.w3.org/2000/svg\",\n      viewbox: \"0 0 24 24\",\n      fill: \"none\",\n      stroke: \"currentColor\",\n      stroke_width: \"2\",\n      stroke_linecap: \"round\",\n      stroke_linejoin: \"round\"\n    }.freeze\n\n    def initialize(label: \"Loading\", **attrs)\n      @label = label\n      @own_label = attrs.key?(:aria_label) || attrs[:aria]&.key?(:label)\n      @own_role = attrs.key?(:role)\n      super(**attrs)\n    end\n\n    def view_template\n      svg(**ICON_ATTRS, **attrs) do |s|\n        s.path(d: ICON_PATH)\n      end\n    end\n\n    private\n\n    def default_attrs\n      {\n        **announcement_attrs,\n        data: {slot: \"spinner\"},\n        class: \"size-4 animate-spin\"\n      }\n    end\n\n    def announcement_attrs\n      return {aria: {hidden: \"true\"}} if @label.to_s.strip.empty?\n\n      # mix would join the caller's values to these (\"Loading Saving\").\n      defaults = {}\n      defaults[:role] = \"status\" unless @own_role\n      defaults[:aria] = {label: @label} unless @own_label\n      defaults\n    end\n  end\nend\n"
+    }
+  ],
+  "dependencies": {
+    "components": [],
+    "js_packages": [],
+    "gems": []
+  },
+  "install_command": "rails g ruby_ui:component Spinner",
+  "docs_markdown": "# Spinner\n\nAn indicator that can be used to show a loading state.\n\n## Usage\n\n### Example\n\n```ruby\nSpinner()\n```\n\n### Size\n\n```ruby\ndiv(class: \"flex items-center gap-6\") do\n  Spinner(class: \"size-3\")\n  Spinner(class: \"size-4\")\n  Spinner(class: \"size-6\")\n  Spinner(class: \"size-8\")\nend\n```\n\n### Color\n\n```ruby\ndiv(class: \"flex items-center gap-6\") do\n  Spinner(class: \"size-6 text-red-500\")\n  Spinner(class: \"size-6 text-green-500\")\n  Spinner(class: \"size-6 text-blue-500\")\n  Spinner(class: \"size-6 text-muted-foreground\")\nend\n```\n\n### Button\n\n```ruby\ndiv(class: \"flex flex-wrap items-center gap-4\") do\n  Button(disabled: true, aria: {busy: \"true\"}) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Loading...\"\n  end\n  Button(variant: :outline, disabled: true, aria: {busy: \"true\"}) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Please wait\"\n  end\n  Button(variant: :secondary, size: :sm, disabled: true, aria: {busy: \"true\"}) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Processing\"\n  end\nend\n```\n\n### Badge\n\n```ruby\ndiv(class: \"flex flex-wrap items-center gap-4\") do\n  Badge do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Syncing\"\n  end\n  Badge(variant: :outline) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Updating\"\n  end\n  Badge(variant: :destructive) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Deleting\"\n  end\nend\n```\n\n### Empty\n\n```ruby\nEmpty(class: \"w-full\") do\n  EmptyHeader do\n    EmptyMedia(variant: :icon) do\n      Spinner()\n    end\n    EmptyTitle { \"Processing your request\" }\n    EmptyDescription { \"Please wait while we process your request. Do not refresh the page.\" }\n  end\n  EmptyContent do\n    Button(variant: :outline, size: :sm) { \"Cancel\" }\n  end\nend\n```\n\n## Customization\n\nThe generator copies `spinner.rb` into `app/components/ruby_ui/spinner/`, so the component belongs to your app. RubyUI inlines the SVG because the gem ships no icon dependency — but if your app has one, such as [phlex-icons](https://github.com/AliOsm/phlex-icons), replace `view_template` with the icon component and drop the two constants.\n\n```ruby\n# app/components/ruby_ui/spinner/spinner.rb\nmodule RubyUI\n  class Spinner < Base\n    include PhlexIcons\n\n    def view_template\n      Lucide::LoaderPinwheel(**attrs)\n    end\n\n    # initialize and default_attrs stay as they are;\n    # ICON_PATH and ICON_ATTRS are no longer needed\n  end\nend\n```\n\nWithout an icon gem, swap `ICON_PATH` for the path data of any other 24x24 stroke icon. An icon drawn with more than one path needs those extra elements added to `view_template` too.\n\n## Accessibility\n\nA standalone spinner announces itself with `role=\"status\"` and `aria-label=\"Loading\"`. Pass `label:` to describe the specific operation.\n\nInside a button, badge or any other labelled control, pass `label: nil` to render the spinner as decoration (`aria-hidden=\"true\"`) and let the control announce the state with `aria-busy=\"true\"`. A labelled spinner would otherwise be read out as part of the control's own name.\n\n```ruby\n# announces itself\nSpinner(label: \"Saving changes\")\n# => <svg role=\"status\" aria-label=\"Saving changes\" ...>\n\n# decorative, inside a control that announces the state\nSpinner(label: nil)\n# => <svg aria-hidden=\"true\" ...>\n```",
+  "examples": [
+    {
+      "title": "Example",
+      "code": "Spinner()\n",
+      "language": "ruby"
+    },
+    {
+      "title": "Size",
+      "code": "div(class: \"flex items-center gap-6\") do\n  Spinner(class: \"size-3\")\n  Spinner(class: \"size-4\")\n  Spinner(class: \"size-6\")\n  Spinner(class: \"size-8\")\nend\n",
+      "language": "ruby"
+    },
+    {
+      "title": "Color",
+      "code": "div(class: \"flex items-center gap-6\") do\n  Spinner(class: \"size-6 text-red-500\")\n  Spinner(class: \"size-6 text-green-500\")\n  Spinner(class: \"size-6 text-blue-500\")\n  Spinner(class: \"size-6 text-muted-foreground\")\nend\n",
+      "language": "ruby"
+    },
+    {
+      "title": "Button",
+      "code": "div(class: \"flex flex-wrap items-center gap-4\") do\n  Button(disabled: true, aria: {busy: \"true\"}) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Loading...\"\n  end\n  Button(variant: :outline, disabled: true, aria: {busy: \"true\"}) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Please wait\"\n  end\n  Button(variant: :secondary, size: :sm, disabled: true, aria: {busy: \"true\"}) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Processing\"\n  end\nend\n",
+      "language": "ruby"
+    },
+    {
+      "title": "Badge",
+      "code": "div(class: \"flex flex-wrap items-center gap-4\") do\n  Badge do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Syncing\"\n  end\n  Badge(variant: :outline) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Updating\"\n  end\n  Badge(variant: :destructive) do\n    Spinner(label: nil, data: {icon: \"inline-start\"})\n    plain \"Deleting\"\n  end\nend\n",
+      "language": "ruby"
+    },
+    {
+      "title": "Empty",
+      "code": "Empty(class: \"w-full\") do\n  EmptyHeader do\n    EmptyMedia(variant: :icon) do\n      Spinner()\n    end\n    EmptyTitle { \"Processing your request\" }\n    EmptyDescription { \"Please wait while we process your request. Do not refresh the page.\" }\n  end\n  EmptyContent do\n    Button(variant: :outline, size: :sm) { \"Cancel\" }\n  end\nend\n",
+      "language": "ruby"
+    }
+  ]
+}
