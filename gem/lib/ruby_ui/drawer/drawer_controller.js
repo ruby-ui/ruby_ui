@@ -106,7 +106,8 @@ export default class extends Controller {
     }
     // The browser focuses the first field, which raises the keyboard on a phone.
     // Focus the panel instead, unless the author marked a field.
-    if (!popup.querySelector("[autofocus]")) popup.focus({ preventScroll: true })
+    const marked = [...popup.querySelectorAll("[autofocus]")].find((el) => el.closest("dialog") === popup)
+    if (!marked) popup.focus({ preventScroll: true })
 
     this.snapIndex = this.defaultSnapIndexValue
     this.resizeObserver = new ResizeObserver(this.measure)
@@ -216,6 +217,14 @@ export default class extends Controller {
     if (e.target !== this.contentTarget || this.isOpen) return
     this.nestedDrawer?.closeNow()
     this.cleanUp(this.contentTarget)
+  }
+
+  // The browser runs <form method="dialog"> only for a dialog opened as one, not as a popover.
+  handleSubmit = (e) => {
+    if (this.modalValue === "true" || e.defaultPrevented || e.target.closest("dialog") !== this.contentTarget) return
+    if ((e.submitter?.getAttribute("formmethod") || e.target.getAttribute("method"))?.toLowerCase() !== "dialog") return
+    e.preventDefault()
+    this.dismiss()
   }
 
   // Esc fires `cancel`; hold the native close so the exit can play. A dismissed
@@ -683,6 +692,7 @@ export default class extends Controller {
     close: this.handleClose,
     cancel: this.handleCancel,
     click: this.handleClick,
+    submit: this.handleSubmit,
     keydown: this.handleKeydown,
     focusout: this.handleFocusout,
     pointerdown: this.handlePointerdown,
