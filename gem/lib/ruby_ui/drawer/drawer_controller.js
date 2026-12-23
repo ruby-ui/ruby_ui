@@ -83,6 +83,7 @@ export default class extends Controller {
     popup.removeAttribute("data-ending-style")
     popup.style.removeProperty("--drawer-swipe-strength")
     if (!this.isOpen) this.show()
+    this.parentDrawer = this.findParentDrawer()
     this.parentDrawer?.stack(this)
     this.setTriggersExpanded(true)
     this.announce(true)
@@ -98,6 +99,8 @@ export default class extends Controller {
       this.scrollLocked = true
       document.body.classList.add("overflow-hidden")
     } else {
+      // Unlike showModal(), a manual popover doesn't give focus back on close.
+      this.returnFocusTo = document.activeElement
       popup.showPopover()
       Object.entries(this.pageListeners).forEach(([type, listener]) => document.addEventListener(type, listener))
     }
@@ -143,9 +146,12 @@ export default class extends Controller {
     if (!this.hasContentTarget) return
 
     const popup = this.contentTarget
+    const hadFocus = popup.contains(document.activeElement)
     this.nestedDrawer?.closeNow()
     if (popup.open) popup.close()
     else if (this.isOpen) popup.hidePopover()
+    if (hadFocus) this.returnFocusTo?.focus({ preventScroll: true })
+    this.returnFocusTo = null
     this.cleanUp(popup)
   }
 
@@ -164,6 +170,7 @@ export default class extends Controller {
     Object.entries(this.pageListeners).forEach(([type, listener]) => document.removeEventListener(type, listener))
     this.parentDrawer?.unstack(this)
     this.parentDrawer?.releaseHeight()
+    this.parentDrawer = null
 
     // A cached snapshot must not carry open-value="true" and reopen on restore.
     this.openValue = false
@@ -330,7 +337,8 @@ export default class extends Controller {
 
   // Nested drawers: a parent stays open behind, scaled back, and follows the swipe.
 
-  get parentDrawer() {
+  // Looked up on open and kept: once Turbo removes this drawer it has no ancestors.
+  findParentDrawer() {
     const popup = this.element.parentElement?.closest(POPUP)
     const root = popup?.closest(`[data-controller~="${this.identifier}"]`)
     return root ? this.application.getControllerForElementAndIdentifier(root, this.identifier) : null
@@ -405,6 +413,7 @@ export default class extends Controller {
 
     this.contentTarget.setPointerCapture(e.pointerId)
     this.startSwipe(e, e.timeStamp)
+    this.swipe.byPointer = true
   }
 
   handlePointermove = (e) => {
@@ -421,6 +430,8 @@ export default class extends Controller {
 
   handleTouchstart = (e) => {
     this.touch = null
+    // A pen also fires touch events; its pointer events already drive the swipe.
+    if (this.swipe?.byPointer) return
     if (this.swipe) return this.stopSwipe()
     if (e.touches.length !== 1 || !this.canSwipe(e) || this.isOutsidePanel(e.touches[0])) return
     if (e.target.closest("input[type=range]")) return
@@ -434,6 +445,8 @@ export default class extends Controller {
   }
 
   handleTouchmove = (e) => {
+    if (this.swipe?.byPointer) return e.cancelable && e.preventDefault()
+
     const point = e.touches[0]
     if (this.touch && !this.swipe && this.touchStartsSwipe(e, point)) this.startSwipe(this.touch.last, e.timeStamp)
     if (this.touch) this.touch.last = { clientX: point.clientX, clientY: point.clientY }
