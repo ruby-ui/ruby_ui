@@ -12,7 +12,7 @@
   since: "2026-12-23"
 - component: drawer
   dimension: HTML
-  rubyui: "DrawerTrigger and DrawerClose are <div class=\"contents\"> wrapping their child; ARIA set on the first interactive descendant"
+  rubyui: "DrawerTrigger and DrawerClose are <div class=\"contents\"> wrapping their child; the trigger's ARIA goes on its first interactive descendant"
   shadcn: "trigger and close are the <button> itself (render prop)"
   reason: "Phlex has no render prop; display: contents keeps the wrapper out of layout, so the button sizes as a direct child. Same as Sheet."
   since: "2026-12-23"

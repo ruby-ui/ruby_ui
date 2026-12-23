@@ -211,9 +211,9 @@ export default class extends Controller {
     if (this.isOpen) this.closeNow()
   }
 
-  // Something else closed the dialog, e.g. <form method="dialog">.
+  // Something else closed it: <form method="dialog"> fires `close`, hidePopover() fires `toggle`.
   handleClose = (e) => {
-    // `close` fires late: the drawer may already be open again.
+    // Both fire late: the drawer may already be open again.
     if (e.target !== this.contentTarget || this.isOpen) return
     this.nestedDrawer?.closeNow()
     this.cleanUp(this.contentTarget)
@@ -692,6 +692,7 @@ export default class extends Controller {
 
   contentListeners = {
     close: this.handleClose,
+    toggle: this.handleClose,
     cancel: this.handleCancel,
     click: this.handleClick,
     submit: this.handleSubmit,
