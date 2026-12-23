@@ -68,6 +68,7 @@ export default class extends Controller {
   // Opening and closing
 
   toggle(e) {
+    e?.preventDefault()
     if (this.isOpen && !this.closeToken) this.dismiss()
     else this.open(e)
   }
