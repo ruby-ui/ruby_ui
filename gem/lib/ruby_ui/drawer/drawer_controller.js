@@ -539,12 +539,13 @@ export default class extends Controller {
     // Past fully open the panel resists: it follows by the square root of the overshoot.
     const target = this.restOffset + swipe.grabbed + swipe.delta
     const offset = target < 0 ? -Math.sqrt(-target) : target
-    const progress = this.snapProgress(offset) ?? clamp((offset - this.restOffset) / swipe.size, 0, 1)
+    // 0 at rest, 1 fully closed. The overlay follows the snap points instead, when there are any.
+    const closed = clamp((offset - this.restOffset) / Math.max(swipe.size - this.restOffset, 1), 0, 1)
     const { style } = this.contentTarget
     this.contentTarget.setAttribute("data-swiping", "")
     style.setProperty(`--drawer-swipe-movement-${this.vertical ? "y" : "x"}`, `${this.sign * (offset - this.restOffset)}px`)
-    style.setProperty("--drawer-overlay-progress", progress)
-    this.parentDrawer?.followNestedSwipe(progress)
+    style.setProperty("--drawer-overlay-progress", this.snapProgress(offset) ?? closed)
+    this.parentDrawer?.followNestedSwipe(closed)
   }
 
   // px/ms toward the closed edge at release; a pause before letting go is not a flick.
