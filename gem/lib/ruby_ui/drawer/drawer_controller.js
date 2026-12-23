@@ -505,9 +505,11 @@ export default class extends Controller {
 
   // Nothing left to scroll in the direction the finger moves to close.
   isAtEdge(el) {
-    const offset = this.vertical ? el.scrollTop : el.scrollLeft
-    if (this.sign > 0) return offset <= 0
-    return this.vertical ? offset + el.clientHeight >= el.scrollHeight - 1 : offset + el.clientWidth >= el.scrollWidth - 1
+    const max = this.vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth
+    let offset = this.vertical ? el.scrollTop : el.scrollLeft
+    // In a right-to-left scroller scrollLeft runs from -max to 0.
+    if (!this.vertical && getComputedStyle(el).direction === "rtl") offset += max
+    return this.sign > 0 ? offset < 1 : offset > max - 1
   }
 
   hasSelection() {
