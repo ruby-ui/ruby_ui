@@ -1,26 +1,37 @@
 # frozen_string_literal: true
 
 module RubyUI
+  # Decorative grip. Drawer renders it with show_swipe_handle: true; the whole
+  # panel can be swiped by touch, and this is what a mouse drags.
   class DrawerSwipeHandle < Base
-    DRAG_ACTIONS = [
-      "pointerdown->ruby-ui--drawer-content#startDrag",
-      "pointermove->ruby-ui--drawer-content#drag",
-      "pointerup->ruby-ui--drawer-content#endDrag",
-      "pointercancel->ruby-ui--drawer-content#endDrag"
-    ].join(" ").freeze
+    Y_CLASS = "h-3 w-full justify-center after:h-1.5 after:w-[100px]"
+    X_CLASS = "h-full w-3 items-center after:h-[100px] after:w-1.5"
+    DIRECTION_CLASS = {
+      down: "#{Y_CLASS} items-end",
+      up: "#{Y_CLASS} order-last items-start",
+      left: "#{X_CLASS} order-last justify-start",
+      right: "#{X_CLASS} justify-end"
+    }.freeze
 
     def view_template
-      div(**attrs)
+      div(**attrs, class: TAILWIND_MERGER.merge([base_class, DIRECTION_CLASS.fetch(direction), attrs[:class]]))
     end
 
     private
 
-    # The bar is 6px tall; ::after stretches the grab strip across the panel and down over the header.
+    def direction
+      context.dig(:ruby_ui_drawer, :swipe_direction) || :down
+    end
+
+    def base_class
+      "relative z-10 flex shrink-0 cursor-grab transition-opacity duration-200 after:block after:shrink-0 after:rounded-full after:bg-muted active:cursor-grabbing " \
+        "[[data-nested-drawer-open]>&]:opacity-0 [[data-nested-drawer-swiping]>&]:opacity-100"
+    end
+
     def default_attrs
       {
-        class: "relative z-10 mx-auto mt-3 h-1.5 w-12 shrink-0 cursor-grab touch-none rounded-full bg-muted-foreground/40 active:cursor-grabbing after:absolute after:-inset-x-[50vw] after:-top-3 after:-bottom-6 after:content-['']",
-        aria: {hidden: "true"},
-        data: {action: DRAG_ACTIONS}
+        data: {slot: "drawer-swipe-handle"},
+        aria_hidden: "true"
       }
     end
   end

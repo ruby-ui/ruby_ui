@@ -10,8 +10,8 @@ module RubyUI
 
     def default_attrs
       {
-        class: "text-lg font-semibold leading-none tracking-tight",
-        data: {ruby_ui__drawer_content_target: "title"}
+        data: {slot: "drawer-title", ruby_ui__drawer_target: "title"},
+        class: "font-heading font-medium text-foreground"
       }
     end
   end

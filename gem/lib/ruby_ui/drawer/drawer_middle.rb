@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 module RubyUI
+  # Body between header and footer, scrolling when the content is taller than
+  # the drawer. shadcn has no part for it; its examples wrap the body in
+  # <div className="flex-1 overflow-y-auto p-4">, which this mirrors.
   class DrawerMiddle < Base
     def view_template(&)
       div(**attrs, &)
@@ -8,10 +11,9 @@ module RubyUI
 
     private
 
-    # Scrolling the body moves only the body: overscroll-contain keeps it from chaining into the snap scroller.
     def default_attrs
       {
-        class: "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4"
+        class: "flex-1 overflow-y-auto p-4"
       }
     end
   end

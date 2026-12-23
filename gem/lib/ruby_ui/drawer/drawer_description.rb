@@ -10,8 +10,8 @@ module RubyUI
 
     def default_attrs
       {
-        class: "text-sm text-muted-foreground",
-        data: {ruby_ui__drawer_content_target: "description"}
+        data: {slot: "drawer-description", ruby_ui__drawer_target: "description"},
+        class: "text-sm text-balance text-muted-foreground"
       }
     end
   end

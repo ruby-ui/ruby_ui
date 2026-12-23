@@ -10,7 +10,8 @@ module RubyUI
 
     def default_attrs
       {
-        class: "mt-auto flex flex-col gap-2 border-t p-4 pb-[calc(1rem_+_env(safe-area-inset-bottom))]"
+        data: {slot: "drawer-footer"},
+        class: "mt-auto flex shrink-0 flex-col gap-2 p-4 pt-0"
       }
     end
   end
