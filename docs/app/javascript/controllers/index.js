@@ -73,6 +73,9 @@ application.register("ruby-ui--date-picker", RubyUi__DatePickerController)
 import RubyUi__DialogController from "./ruby_ui/dialog_controller"
 application.register("ruby-ui--dialog", RubyUi__DialogController)
 
+import RubyUi__DrawerController from "./ruby_ui/drawer_controller"
+application.register("ruby-ui--drawer", RubyUi__DrawerController)
+
 import RubyUi__DropdownMenuController from "./ruby_ui/dropdown_menu_controller"
 application.register("ruby-ui--dropdown-menu", RubyUi__DropdownMenuController)
 

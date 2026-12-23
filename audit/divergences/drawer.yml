@@ -1,0 +1,30 @@
+- component: drawer
+  dimension: HTML
+  rubyui: "<dialog data-slot=\"drawer-popup\">: showModal() when modal, popover=\"manual\" when not"
+  shadcn: "<div role=\"dialog\"> portaled into <body> inside a drawer-viewport <div>"
+  reason: "Native dialog rendered in place, as in Sheet and Dialog: the browser provides the top layer, inert, Esc and focus return, and fields keep what the user typed."
+  since: "2026-12-23"
+- component: drawer
+  dimension: HTML
+  rubyui: "overlay is the <dialog>'s ::backdrop"
+  shadcn: "separate <div data-slot=\"drawer-overlay\">"
+  reason: "A modal <dialog> paints its own ::backdrop in the top layer; the vega overlay classes go on backdrop:. Same as Sheet."
+  since: "2026-12-23"
+- component: drawer
+  dimension: HTML
+  rubyui: "DrawerTrigger and DrawerClose are <div class=\"contents\"> wrapping their child; the trigger's ARIA goes on its first interactive descendant"
+  shadcn: "trigger and close are the <button> itself (render prop)"
+  reason: "Phlex has no render prop; display: contents keeps the wrapper out of layout, so the button sizes as a direct child. Same as Sheet."
+  since: "2026-12-23"
+- component: drawer
+  dimension: HTML
+  rubyui: "Drawer root <div class=\"contents\"> carrying the Stimulus controller"
+  shadcn: "Root renders no element"
+  reason: "Stimulus needs an element that scopes the trigger and the dialog; display: contents keeps it out of layout. Same as Sheet."
+  since: "2026-12-23"
+- component: drawer
+  dimension: ARIA
+  rubyui: "popup exposed as modal (showModal(); page behind is inert)"
+  shadcn: "no aria-modal; Base UI sets aria-hidden on the page behind"
+  reason: "showModal() makes the drawer modal natively and inerts the page behind it, which hides that content from the accessibility tree the same way shadcn's aria-hidden does. Same as Sheet."
+  since: "2026-12-23"
