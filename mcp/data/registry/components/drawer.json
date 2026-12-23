@@ -28,7 +28,7 @@
     },
     {
       "path": "drawer_header.rb",
-      "content": "# frozen_string_literal: true\n\nmodule RubyUI\n  class DrawerHeader < Base\n    def view_template(&)\n      div(**attrs, class: TAILWIND_MERGER.merge([(\"text-center\" if vertical?), \"md:text-left\", attrs[:class]]), &)\n    end\n\n    private\n\n    def vertical?\n      %i[down up].include?(context.dig(:ruby_ui_drawer, :swipe_direction) || :down)\n    end\n\n    def default_attrs\n      {\n        data: {slot: \"drawer-header\"},\n        class: \"flex shrink-0 flex-col gap-0.5 p-4 pb-0 md:gap-1.5\"\n      }\n    end\n  end\nend\n"
+      "content": "# frozen_string_literal: true\n\nmodule RubyUI\n  class DrawerHeader < Base\n    # shadcn also lists md:text-left, but its centering rule is more specific and\n    # wins at every width.\n    def view_template(&)\n      div(**attrs, class: TAILWIND_MERGER.merge([(\"text-center\" if vertical?), attrs[:class]]), &)\n    end\n\n    private\n\n    def vertical?\n      %i[down up].include?(context.dig(:ruby_ui_drawer, :swipe_direction) || :down)\n    end\n\n    def default_attrs\n      {\n        data: {slot: \"drawer-header\"},\n        class: \"flex shrink-0 flex-col gap-0.5 p-4 pb-0 md:gap-1.5\"\n      }\n    end\n  end\nend\n"
     },
     {
       "path": "drawer_middle.rb",

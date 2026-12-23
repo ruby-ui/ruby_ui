@@ -2,8 +2,10 @@
 
 module RubyUI
   class DrawerHeader < Base
+    # shadcn also lists md:text-left, but its centering rule is more specific and
+    # wins at every width.
     def view_template(&)
-      div(**attrs, class: TAILWIND_MERGER.merge([("text-center" if vertical?), "md:text-left", attrs[:class]]), &)
+      div(**attrs, class: TAILWIND_MERGER.merge([("text-center" if vertical?), attrs[:class]]), &)
     end
 
     private
