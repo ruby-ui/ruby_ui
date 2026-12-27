@@ -18,7 +18,7 @@ GEM
     parser (3.3.12.0)
       ast (~> 2.4.1)
       racc
-    phlex (2.4.3)
+    phlex (2.4.4)
       refract (~> 1.0)
       zeitwerk (~> 2.7)
     prism (1.9.0)
