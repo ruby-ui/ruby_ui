@@ -62,7 +62,8 @@ export default class extends Controller {
   }
 
   get isOpen() {
-    return this.hasContentTarget && this.contentTarget.matches("[open], :popover-open")
+    // Safari 16 has no popover and throws on :popover-open, so a modal drawer never asks.
+    return this.hasContentTarget && (this.contentTarget.open || (this.modalValue !== "true" && this.contentTarget.matches(":popover-open")))
   }
 
   // Opening and closing
