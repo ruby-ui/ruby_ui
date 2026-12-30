@@ -689,7 +689,7 @@ export default class extends Controller {
   // checkVisibility() landed in Safari 17.4; older engines fall back to layout boxes.
   isVisible(el) {
     if (typeof el.checkVisibility === "function") return el.checkVisibility({ visibilityProperty: true })
-    return el.getClientRects().length > 0
+    return el.getClientRects().length > 0 && getComputedStyle(el).visibility === "visible"
   }
 
   contentListeners = {

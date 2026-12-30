@@ -125,6 +125,20 @@ class RubyUI::DrawerTest < ComponentTest
     refute_includes dialog, "max-h-(--drawer-content-max-height,none)"
   end
 
+  def test_footer_keeps_clear_of_the_home_bar
+    safe_area = "pb-[max(1rem,env(safe-area-inset-bottom))]"
+
+    %i[down left right].each { |direction| assert_includes drawer(swipe_direction: direction), safe_area }
+    refute_includes drawer(swipe_direction: :up), safe_area
+  end
+
+  def test_footer_class_overrides_the_padding
+    footer = phlex { RubyUI.DrawerFooter(class: "p-2") { "x" } }
+
+    assert_includes footer, "p-2"
+    refute_includes footer, "safe-area-inset-bottom"
+  end
+
   def test_invalid_options
     assert_raises(ArgumentError) { RubyUI::Drawer.new(swipe_direction: :bottom) }
     assert_raises(ArgumentError) { RubyUI::Drawer.new(modal: :sometimes) }

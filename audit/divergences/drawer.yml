@@ -28,3 +28,9 @@
   shadcn: "no aria-modal; Base UI sets aria-hidden on the page behind"
   reason: "showModal() makes the drawer modal natively and inerts the page behind it, which hides that content from the accessibility tree the same way shadcn's aria-hidden does. Same as Sheet."
   since: "2026-12-23"
+- component: drawer
+  dimension: Look
+  rubyui: "DrawerFooter bottom padding is max(1rem, env(safe-area-inset-bottom)), except when the drawer opens from the top"
+  shadcn: "p-4 with no safe-area inset"
+  reason: "On pages with viewport-fit=cover the iPhone home bar would cover the footer buttons. Same 1rem everywhere else."
+  since: "2026-12-30"
