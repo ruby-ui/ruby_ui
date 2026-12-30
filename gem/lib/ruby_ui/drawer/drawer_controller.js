@@ -104,6 +104,8 @@ export default class extends Controller {
       this.returnFocusTo = document.activeElement
       popup.showPopover()
       Object.entries(this.pageListeners).forEach(([type, listener]) => document.addEventListener(type, listener))
+      // On window, so a popover or tooltip inside the drawer, which listens on document, takes Esc first.
+      window.addEventListener("keydown", this.handlePageKeydown)
     }
     // The browser focuses the first field, which raises the keyboard on a phone.
     // Focus the panel instead, unless the author marked a field.
@@ -170,6 +172,7 @@ export default class extends Controller {
     this.resizeObserver?.disconnect()
     window.removeEventListener("resize", this.measure)
     Object.entries(this.pageListeners).forEach(([type, listener]) => document.removeEventListener(type, listener))
+    window.removeEventListener("keydown", this.handlePageKeydown)
     this.parentDrawer?.unstack(this)
     this.parentDrawer?.releaseHeight()
     this.parentDrawer = null
@@ -713,8 +716,7 @@ export default class extends Controller {
   // Added only while a non-modal drawer is open.
   pageListeners = {
     pointerdown: this.handlePagePointerdown,
-    click: this.handlePageClick,
-    keydown: this.handlePageKeydown
+    click: this.handlePageClick
   }
 
   // Names the dialog after its title/description and ties each trigger to it.
