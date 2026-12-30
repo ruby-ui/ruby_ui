@@ -1,0 +1,27 @@
+shadcn: drawer
+shadcn_sha: b37b8de86abf8da35698ac8a0249118959330ed6
+kind: modal
+docs_view: drawer
+parts:
+  Drawer: drawer
+  DrawerTrigger: drawer-trigger
+  DrawerContent: drawer-popup
+  DrawerSwipeHandle: drawer-swipe-handle
+  DrawerHeader: drawer-header
+  DrawerFooter: drawer-footer
+  DrawerTitle: drawer-title
+  DrawerDescription: drawer-description
+  DrawerClose: drawer-close
+  DrawerMiddle: null
+selectors:
+  Drawer: null
+  DrawerTrigger: '[data-slot="drawer-trigger"] > button'
+  DrawerContent: 'dialog[data-slot="drawer-popup"]'
+  DrawerSwipeHandle: '[data-slot="drawer-swipe-handle"]'
+  DrawerHeader: '[data-slot="drawer-header"]'
+  DrawerFooter: '[data-slot="drawer-footer"]'
+  DrawerTitle: '[data-slot="drawer-title"]'
+  DrawerDescription: '[data-slot="drawer-description"]'
+  DrawerClose: '[data-slot="drawer-close"] > button'
+props:
+  Drawer: {modal: modal, showSwipeHandle: show_swipe_handle, snapPoints: snap_points, swipeDirection: swipe_direction}

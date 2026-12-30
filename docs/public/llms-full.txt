@@ -203,6 +203,11 @@ This file expands the curated /llms.txt map into a compact reference that can be
 - URL: https://rubyui.com/docs/dialog
 - Summary: Modal window that renders background content inert.
 
+### Drawer
+
+- URL: https://rubyui.com/docs/drawer
+- Summary: Panel that slides in from any edge and can be swiped away, with snap points and nesting.
+
 ### Dropdown Menu
 
 - URL: https://rubyui.com/docs/dropdown_menu
