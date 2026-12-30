@@ -420,7 +420,8 @@ export default class extends Controller {
   }
 
   handlePointerdown = (e) => {
-    this.pressStartedOutside = e.target === this.contentTarget && this.isOutsidePanel(e)
+    // A press while a nested drawer is open is for that one; it may be closed by the time the click lands.
+    this.pressStartedOutside = !this.nestedDrawer && e.target === this.contentTarget && this.isOutsidePanel(e)
     if (e.pointerType === "touch" || e.button !== 0 || this.pressStartedOutside || !this.canSwipe(e)) return
     if (!e.target.closest(HANDLE) && e.target.closest(`${CONTENT}, ${INTERACTIVE}`)) return
 
