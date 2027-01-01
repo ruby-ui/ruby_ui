@@ -43,7 +43,7 @@ class Views::Docs::Sidebar < Views::Base
             DialogTrigger do
               Button { "Open Dialog" }
             end
-            DialogContent(class: "grid overflow-hidden p-0 md:max-h-[500px] md:max-w-[700px] lg:max-w-[800px]") do
+            DialogContent(class: "overflow-hidden p-0 md:max-h-[500px] md:max-w-[700px] lg:max-w-[800px]") do
               SidebarWrapper(class: "items-start") do
                 Sidebar(collapsible: :none, class: "hidden md:flex") do
                   SidebarContent do
